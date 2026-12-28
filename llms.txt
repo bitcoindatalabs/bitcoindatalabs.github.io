@@ -21,18 +21,18 @@ How does Bitcoin's open-source software reach the people who run it? Bitcoin and
 - [State of Bitcoin Core](https://orange-dev.bitcoindatalabs.org/reports.html): How did Bitcoin Core development go this month?
 - [Orange Dev Network](https://network.bitcoindatalabs.org/): Who builds Bitcoin, and how do they work together?
 - [This Week in Bitcoin](https://twib.bitcoindatalabs.org/): What happened in Bitcoin Core this week?
-- [Funding Explorer](https://bitcoindatalabs.github.io/orange-funding-explorer/dashboard.html): Who funds Bitcoin developers, and which work do they fund?
-- [Ecosystem Map](https://bitcoindatalabs.github.io/orange-ecosystem-map/): What else is being built on Bitcoin, and by whom?
+- [Funding Explorer](https://bitcoindatalabs.org/orange-funding-explorer/dashboard.html): Who funds Bitcoin developers, and which work do they fund?
+- [Ecosystem Map](https://bitcoindatalabs.org/orange-ecosystem-map/): What else is being built on Bitcoin, and by whom?
 - [Lightning Dashboard](https://lightning.bitcoindatalabs.org/): Which nodes matter, and where is liquidity moving?
-- [LN Graph Viz](https://bitcoindatalabs.github.io/ln-graph-viz/): What does the Lightning Network actually look like?
-- [L2 Watch](https://bitcoindatalabs.github.io/l2-watch/): How much Bitcoin lives on sidechains, and how are they run?
-- [Coldcard RNG Investigation](https://bitcoindatalabs.github.io/key-rotation-data/events/coldcard-2026/docs/): 1,383.75 BTC drained, 78% of it in 41 minutes. What happened on-chain?
-- [Mining Pool Profiler](https://bitcoindatalabs.github.io/bitcoin-mining-pools/): How centralized is Bitcoin mining, and how has that changed?
-- [Deep Dives](https://bitcoindatalabs.github.io/deep-dives/): When something breaks or shifts, what does the data say?
-- [OSS App Stats](https://bitcoindatalabs.github.io/oss-app-stats/): Which Bitcoin open-source apps are people actually using?
-- [Bitcoin & Lightning Tools](https://bitcoindatalabs.github.io/Tools/): How do payments route, and how is a transaction built?
-- [The Bitcoin Express](https://bitcoindatalabs.github.io/TheBitcoinExpress/): New to Bitcoin? Where do I start?
-- [The Cryptography Express](https://bitcoindatalabs.github.io/TheCryptographyExpress/): What cryptography do I need to understand Bitcoin?
+- [LN Graph Viz](https://bitcoindatalabs.org/ln-graph-viz/): What does the Lightning Network actually look like?
+- [L2 Watch](https://bitcoindatalabs.org/l2-watch/): How much Bitcoin lives on sidechains, and how are they run?
+- [Coldcard RNG Investigation](https://bitcoindatalabs.org/key-rotation-data/events/coldcard-2026/docs/): 1,383.75 BTC drained, 78% of it in 41 minutes. What happened on-chain?
+- [Mining Pool Profiler](https://bitcoindatalabs.org/bitcoin-mining-pools/): How centralized is Bitcoin mining, and how has that changed?
+- [Deep Dives](https://bitcoindatalabs.org/deep-dives/): When something breaks or shifts, what does the data say?
+- [OSS App Stats](https://bitcoindatalabs.org/oss-app-stats/): Which Bitcoin open-source apps are people actually using?
+- [Bitcoin & Lightning Tools](https://bitcoindatalabs.org/Tools/): How do payments route, and how is a transaction built?
+- [The Bitcoin Express](https://bitcoindatalabs.org/TheBitcoinExpress/): New to Bitcoin? Where do I start?
+- [The Cryptography Express](https://bitcoindatalabs.org/TheCryptographyExpress/): What cryptography do I need to understand Bitcoin?
 - [No-BS Lightning Analytics](https://sorukumar.github.io/No-BS-LightningAnalytics/): How do I analyze the Lightning Network with code?
 
 ## Optional

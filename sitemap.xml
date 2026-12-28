@@ -1,9 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The landing site's public pages. brief/ and deck/ are unlisted (noindex) and stay out. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bitcoindatalabs.org/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://bitcoindatalabs.org/research.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://bitcoindatalabs.org/work.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://bitcoindatalabs.org/support.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://bitcoindatalabs.org/llms.txt</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/research.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/work.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/support.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/llms.txt</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/deep-dives/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/deep-dives/analyses/2026-12-shrincs-review-audit/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/deep-dives/analyses/2026-12-do-holders-move-quantum-coins/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/deep-dives/analyses/2026-12-when-holders-rotate-keys/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/deep-dives/analyses/2026-11-who-sets-mempool-policy/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/deep-dives/analyses/2026-11-lightning-force-closes/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/deep-dives/analyses/2026-11-who-patches-lightning/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/deep-dives/analyses/2026-11-client-diversity-explained/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/deep-dives/analyses/2026-10-lightning-network-analysis/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/edgar-eval/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/edgar-eval/talks/ai-startup-rodeo-2026.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/l2-watch/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/bitcoin-mining-pools/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/ln-graph-viz/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/key-rotation-data/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/bitcoin-is-beautiful/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/Tools/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/orange-ecosystem-map/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/orange-funding-explorer/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/orange-code-topology/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/orange-repo-health/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/oss-app-stats/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/TheBitcoinExpress/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://bitcoindatalabs.org/TheCryptographyExpress/</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>
