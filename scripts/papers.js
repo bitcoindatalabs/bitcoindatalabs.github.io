@@ -52,7 +52,7 @@ window.BDL_PAPERS = [
         },
         cover: 'assets/research/ln-client-diversity-cover.jpg',
         related: [
-            { name: 'The Summer Lightning Broke (a Little)', note: 'plain-language deep dive', url: 'https://bitcoindatalabs.github.io/deep-dives/analyses/2026-10-lightning-network-analysis/' },
+            { name: 'The Summer Lightning Broke (a Little)', note: 'plain-language deep dive', url: 'https://bitcoindatalabs.org/deep-dives/analyses/2026-10-lightning-network-analysis/' },
             { name: 'Lightning Dashboard', note: 'the live network', url: 'https://lightning.bitcoindatalabs.org/' },
         ],
     },
@@ -86,7 +86,7 @@ window.BDL_PAPERS = [
         cover: 'assets/research/ln-upgrade-dynamics-cover.jpg',
         related: [
             { name: 'Does Client Diversity Protect the Lightning Network?', note: 'the client labels this paper builds on', url: '#ln-client-diversity' },
-            { name: 'OSS App Stats', note: 'release cadence of Lightning implementations', url: 'https://bitcoindatalabs.github.io/oss-app-stats/' },
+            { name: 'OSS App Stats', note: 'release cadence of Lightning implementations', url: 'https://bitcoindatalabs.org/oss-app-stats/' },
         ],
     },
     {
@@ -119,7 +119,7 @@ window.BDL_PAPERS = [
         },
         cover: 'assets/research/ln-force-close-costs-cover.jpg',
         related: [
-            { name: 'What Does It Cost to Force-Close a Lightning Channel?', note: 'plain-language deep dive', url: 'https://bitcoindatalabs.github.io/deep-dives/analyses/2026-11-lightning-force-closes/' },
+            { name: 'What Does It Cost to Force-Close a Lightning Channel?', note: 'plain-language deep dive', url: 'https://bitcoindatalabs.org/deep-dives/analyses/2026-11-lightning-force-closes/' },
             { name: 'Does Client Diversity Protect the Lightning Network?', note: 'the client labels this paper uses', url: '#ln-client-diversity' },
         ],
     },
@@ -156,7 +156,7 @@ window.BDL_PAPERS = [
         },
         cover: 'assets/research/mempool-policy-adoption-cover.jpg',
         related: [
-            { name: 'Who Sets Bitcoin\'s Mempool Policy?', note: 'plain-language deep dive', url: 'https://bitcoindatalabs.github.io/deep-dives/analyses/2026-11-who-sets-mempool-policy/' },
+            { name: 'Who Sets Bitcoin\'s Mempool Policy?', note: 'plain-language deep dive', url: 'https://bitcoindatalabs.org/deep-dives/analyses/2026-11-who-sets-mempool-policy/' },
             { name: 'What Does It Cost to Force-Close a Lightning Channel?', note: 'zero-fee exits that depend on these rules', url: '#ln-force-close-costs' },
         ],
     },
@@ -185,8 +185,8 @@ window.BDL_PAPERS = [
         },
         cover: 'assets/research/cold-storage-key-rotation-cover.jpg',
         related: [
-            { name: 'When Do Bitcoin Holders Rotate Their Keys?', note: 'plain-language deep dive', url: 'https://bitcoindatalabs.github.io/deep-dives/analyses/2026-12-when-holders-rotate-keys/' },
-            { name: 'Coldcard RNG Investigation', note: 'live incident forensics dataset', url: 'https://bitcoindatalabs.github.io/key-rotation-data/events/coldcard-2026/docs/' },
+            { name: 'When Do Bitcoin Holders Rotate Their Keys?', note: 'plain-language deep dive', url: 'https://bitcoindatalabs.org/deep-dives/analyses/2026-12-when-holders-rotate-keys/' },
+            { name: 'Coldcard RNG Investigation', note: 'live incident forensics dataset', url: 'https://bitcoindatalabs.org/key-rotation-data/events/coldcard-2026/docs/' },
             { name: 'Who Patches the Lightning Network?', note: 'software patching vs key rotation', url: '#ln-upgrade-dynamics' },
             { name: 'Do Bitcoin Holders Move Quantum-Exposed Coins?', note: 'companion study on quantum-exposed supply', url: '#pq-exposure-migration' },
         ],
@@ -216,7 +216,7 @@ window.BDL_PAPERS = [
         },
         cover: 'assets/research/pq-exposure-migration-cover.jpg',
         related: [
-            { name: 'Do Bitcoin Holders Move Quantum-Exposed Coins?', note: 'plain-language deep dive', url: 'https://bitcoindatalabs.github.io/deep-dives/analyses/2026-12-do-holders-move-quantum-coins/' },
+            { name: 'Do Bitcoin Holders Move Quantum-Exposed Coins?', note: 'plain-language deep dive', url: 'https://bitcoindatalabs.org/deep-dives/analyses/2026-12-do-holders-move-quantum-coins/' },
             { name: 'When Do Bitcoin Holders Rotate Their Keys?', note: 'companion study on wallet vulnerability rotation', url: '#cold-storage-key-rotation' },
         ],
     },

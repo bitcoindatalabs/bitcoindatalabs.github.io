@@ -105,7 +105,7 @@
                         <h4>Programs</h4>
                         <a href="https://orange-dev.bitcoindatalabs.org/">Orange Dev</a>
                         <a href="https://lightning.bitcoindatalabs.org/">Lightning</a>
-                        <a href="https://bitcoindatalabs.github.io/l2-watch/">L2 Watch</a>
+                        <a href="https://bitcoindatalabs.org/l2-watch/">L2 Watch</a>
                         <a href="index.html#research">Research &amp; Forensics</a>
                         <a href="index.html#learn">Learn</a>
                         <a href="work.html">All work</a>
@@ -115,7 +115,7 @@
                         <a href="research.html">Research papers</a>
                         <a href="https://orange-dev.bitcoindatalabs.org/reports.html">State of Bitcoin Core</a>
                         <a href="https://twib.bitcoindatalabs.org/">This Week in Bitcoin</a>
-                        <a href="https://bitcoindatalabs.github.io/deep-dives/">Deep Dives</a>
+                        <a href="https://bitcoindatalabs.org/deep-dives/">Deep Dives</a>
                         <a href="index.html#data">Open data</a>
                     </div>
                     <div class="sf-col">
