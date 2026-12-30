@@ -30,7 +30,7 @@
   "operatingSystem": "Cross-platform (Python 3.11+)",
   "url": "https://bitcoindatalabs.org/mcp/",
   "codeRepository": "https://github.com/bitcoindatalabs/bitcoindatalabs-mcp",
-  "softwareVersion": "0.1.2",
+  "softwareVersion": "0.2.0",
   "identifier": "https://doi.org/10.5281/zenodo.24285334",
   "license": "https://opensource.org/licenses/MIT",
   "offers": {
@@ -107,13 +107,14 @@ bdl-mcp</pre>
                     </div>
                 </div>
 
-                <h2 style="margin-top:2.75rem;">Datasets &amp; Empirical Tools Exposed</h2>
+                <h2 style="margin-top:2.75rem;">14 Datasets &amp; 17 Empirical Tools Exposed (v0.2.0)</h2>
                 <div style="overflow-x:auto;">
                 <table class="hub-table">
                     <thead><tr><th>Domain / Repository</th><th>MCP Tools</th><th>Coverage</th></tr></thead>
                     <tbody>
-                        <tr><td><strong>Lightning Network Telemetry</strong><br><a href="https://lightning.bitcoindatalabs.org/">lightning.bitcoindatalabs.org</a></td><td><code>get_ln_network_snapshot</code></td><td>Weekly snapshots + DuckDB PlebRank leaderboard (<code>node_rank.parquet</code>)</td></tr>
+                        <tr><td><strong>Lightning Network Telemetry</strong><br><a href="https://lightning.bitcoindatalabs.org/">lightning.bitcoindatalabs.org</a></td><td><code>get_ln_network_snapshot</code>, <code>lookup_ln_node</code></td><td>Weekly snapshots, DuckDB PlebRank leaderboard &amp; live node lookup by alias/pubkey (<code>node_profile.parquet</code>)</td></tr>
                         <tr><td><strong>Lightning Security Research</strong><br><a href="/research.html">arXiv:2610.20952 · 2610.30350 · 2611.16311</a></td><td><code>get_ln_client_diversity</code>, <code>get_ln_upgrade_dynamics</code>, <code>get_ln_force_close_costs</code></td><td>857 gossip snapshots, 12 security disclosures, 973,581 traced channel closes (2018–2026)</td></tr>
+                        <tr><td><strong>Bitcoin Mempool, Key Rotation &amp; Quantum Studies</strong><br><a href="/research.html">arXiv:2611.39760 · 2612.21075 · 2612.26891</a></td><td><code>get_mempool_policy_adoption</code>, <code>get_key_rotation_dynamics</code>, <code>get_pq_exposure_migration</code></td><td>22 pools mempool policy adoption, 2013–2026 wallet RNG key rotation, and 2009–2026 BIP 362 post-quantum exposure (v0.2.0)</td></tr>
                         <tr><td><strong>Bitcoin Core Governance &amp; BIPs</strong><br><a href="https://orange-dev.bitcoindatalabs.org/">orange-dev.bitcoindatalabs.org</a></td><td><code>get_core_dev_health</code>, <code>get_bips_summary</code></td><td>Monthly State of Bitcoin Core KPIs, review health, maintainers, and 220 BIPs</td></tr>
                         <tr><td><strong>Bitcoin Ecosystem &amp; Funding</strong><br><a href="/orange-funding-explorer/dashboard.html">Funding &amp; Ecosystem Map</a></td><td><code>get_ecosystem_repos</code>, <code>get_developer_funding</code></td><td>1,009 Bitcoin open-source repositories, grant organizations, and contributor funding</td></tr>
                         <tr><td><strong>Mining Pool Concentration</strong><br><a href="/bitcoin-mining-pools/">Mining Pool Profiler</a></td><td><code>get_mining_pools</code></td><td>Genesis-to-tip block attribution, 30-day market shares, HHI concentration, and pool profiles</td></tr>
