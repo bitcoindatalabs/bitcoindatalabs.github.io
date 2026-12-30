@@ -20,21 +20,21 @@
 
     // ── 1. Header / footer / partners ───────────────────────────────
     const NAV = [
-        { name: 'Work', url: 'work.html', match: 'work.html' },
-        { name: 'Research', url: 'research.html', match: 'research.html' },
-        { name: 'Reports', url: 'index.html#reports' },
-        { name: 'Open Data', url: 'index.html#data' },
-        { name: 'About', url: 'index.html#about' },
+        { name: 'Work', url: '/work.html', match: 'work.html' },
+        { name: 'Research', url: '/research.html', match: 'research.html' },
+        { name: 'Metrics', url: '/metrics/', match: 'metrics' },
+        { name: 'Open Data', url: '/data/', match: 'data' },
+        { name: 'MCP', url: '/mcp/', match: 'mcp' },
     ];
     const CONTACT = 'contact@bitcoindatalabs.org';
 
     // Supporters & partners. Logos are single-color masks (white on
     // transparent PNG/SVG) so they tint to the theme; add new ones here.
     const PARTNERS = [
-        { name: 'PlebLab', role: 'Community partner', url: 'https://www.pleblab.dev/', logo: 'assets/partners/pleblab.png', ratio: 480 / 301 },
+        { name: 'PlebLab', role: 'Community partner', url: 'https://www.pleblab.dev/', logo: '/assets/partners/pleblab.png', ratio: 480 / 301 },
     ];
 
-    const page = () => (location.pathname.split('/').pop() || 'index.html');
+    const page = () => { const parts = location.pathname.split('/').filter(Boolean); return parts.length ? parts[parts.length - 1] : 'index.html'; };
 
     function renderHeader() {
         const el = document.getElementById('site-header');
@@ -45,13 +45,13 @@
         ).join('');
         el.innerHTML = `
             <div class="sh-inner">
-                <a class="sh-logo" href="index.html" aria-label="Bitcoin Data Labs home">
-                    <img src="assets/brand/bdl-logo-tight.svg" alt="Bitcoin Data Labs" width="148" height="33">
+                <a class="sh-logo" href="/" aria-label="Bitcoin Data Labs home">
+                    <img src="/assets/brand/bdl-logo-tight.svg" alt="Bitcoin Data Labs" width="148" height="33">
                 </a>
                 <nav class="sh-nav" id="sh-nav" aria-label="Main">${links}</nav>
                 <div class="sh-actions">
                     <a class="sh-icon" href="https://github.com/bitcoindatalabs" aria-label="Bitcoin Data Labs on GitHub"><i class="fa-brands fa-github"></i></a>
-                    <a class="btn btn-primary sh-cta" href="support.html"${current === 'support.html' ? ' aria-current="page"' : ''}>Support</a>
+                    <a class="btn btn-primary sh-cta" href="/support.html"${current === 'support.html' ? ' aria-current="page"' : ''}>Support</a>
                     <button class="sh-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sh-nav"><i class="fas fa-bars"></i></button>
                 </div>
             </div>`;
@@ -92,7 +92,7 @@
             <div class="wrap">
                 <div class="sf-grid">
                     <div class="sf-brand">
-                        <a href="index.html" aria-label="Bitcoin Data Labs home"><img src="assets/brand/bdl-logo-tight.svg" alt="Bitcoin Data Labs" width="170" height="38"></a>
+                        <a href="/" aria-label="Bitcoin Data Labs home"><img src="/assets/brand/bdl-logo-tight.svg" alt="Bitcoin Data Labs" width="170" height="38"></a>
                         <p>An open-source non-profit measuring Bitcoin in public: development, the Lightning Network and the chain. Austin, Texas.</p>
                         <div class="sf-social">
                             <a href="https://x.com/Bitcoindatalabs" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
@@ -108,11 +108,11 @@
                         <a href="https://bitcoindatalabs.org/l2-watch/">L2 Watch</a>
                         <a href="index.html#research">Research &amp; Forensics</a>
                         <a href="index.html#learn">Learn</a>
-                        <a href="work.html">All work</a>
+                        <a href="/work.html">All work</a>
                     </div>
                     <div class="sf-col">
                         <h4>Read</h4>
-                        <a href="research.html">Research papers</a>
+                        <a href="/research.html">Research papers</a>
                         <a href="https://orange-dev.bitcoindatalabs.org/reports.html">State of Bitcoin Core</a>
                         <a href="https://twib.bitcoindatalabs.org/">This Week in Bitcoin</a>
                         <a href="https://bitcoindatalabs.org/deep-dives/">Deep Dives</a>
@@ -121,7 +121,7 @@
                     <div class="sf-col">
                         <h4>Organization</h4>
                         <a href="index.html#about">About</a>
-                        <a href="support.html">Support the lab</a>
+                        <a href="/support.html">Support the lab</a>
                         <a href="mailto:${CONTACT}">Contact</a>
                     </div>
                 </div>

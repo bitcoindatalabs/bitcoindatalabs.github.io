@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="max-image-preview:large">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; connect-src 'self' https:;">
+    <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <title>Bitcoin & Lightning Empirical Metrics & Definitions | Bitcoin Data Labs</title>
+    <meta name="description" content="Plain-English definitions backed by live Bitcoin Data Labs measurements: PlebRank, Lightning force-close costs, client diversity, patch lag, mempool policy, BIP 362 quantum exposure, mining HHI, and Core maintainers.">
+    <meta property="og:title" content="Bitcoin & Lightning Empirical Metrics & Definitions | Bitcoin Data Labs">
+    <meta property="og:description" content="Plain-English definitions backed by live Bitcoin Data Labs measurements: PlebRank, Lightning force-close costs, client diversity, patch lag, mempool policy, BIP 362 quantum exposure, mining HHI, and Core maintainers.">
+    <meta property="og:image" content="https://bitcoindatalabs.org/screenshots/og-card.png">
+    <meta property="og:url" content="https://bitcoindatalabs.org/metrics/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Bitcoindatalabs">
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/bdl.css?v=20261225">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="canonical" href="https://bitcoindatalabs.org/metrics/">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "name": "Bitcoin & Lightning Empirical Metrics Reference — Bitcoin Data Labs",
+  "url": "https://bitcoindatalabs.org/metrics/",
+  "description": "Definitions and live empirical benchmarks for key Bitcoin Core, Lightning Network, mining centralization, post-quantum exposure, and Layer-2 audit metrics measured by Bitcoin Data Labs.",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://bitcoindatalabs.org/#organization",
+    "name": "Bitcoin Data Labs",
+    "url": "https://bitcoindatalabs.org/",
+    "nonprofitStatus": "Nonprofit501c3"
+  },
+  "hasDefinedTerm": [
+    {
+      "@type": "DefinedTerm",
+      "name": "PlebRank (Lightning Node Composite Rank)",
+      "description": "A composite Lightning Network node ranking created by Bitcoin Data Labs that combines six graph signals: public capacity, channel count, betweenness centrality, capacity-weighted degree, eigenvector centrality, and custom PageRank.",
+      "url": "https://bitcoindatalabs.org/metrics/#plebrank"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Lightning Channel Force-Close Cost",
+      "description": "The on-chain transaction fee, HTLC sweep cost, and CSV timelock capital delay incurred when a Lightning channel is closed unilaterally by broadcasting a commitment transaction instead of cooperatively.",
+      "url": "https://bitcoindatalabs.org/metrics/#lightning-force-close-cost"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Lightning Network Client Diversity",
+      "description": "The distribution of public Lightning Network nodes and routing capacity across distinct protocol implementations—primarily LND, Core Lightning (CLN), Eclair, and LDK.",
+      "url": "https://bitcoindatalabs.org/metrics/#lightning-client-diversity"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Lightning Security Patch Lag",
+      "description": "The elapsed time between a public Lightning security vulnerability advisory and measurable upgrades across public nodes inferred from gossip feature bits and release lines.",
+      "url": "https://bitcoindatalabs.org/metrics/#lightning-patch-lag"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Bitcoin Mempool Policy Adoption (TRUC / Package Relay / Full-RBF)",
+      "description": "How quickly mining pools and reachable Bitcoin nodes adopt Bitcoin Core relay policy changes such as Full-RBF, 1p1c package relay, TRUC (v3) transactions, and minimum relay feerate changes.",
+      "url": "https://bitcoindatalabs.org/metrics/#mempool-policy-adoption"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Bitcoin Quantum Exposure (BIP 362 Key-Level Supply)",
+      "description": "The portion of circulating Bitcoin supply whose public key is already revealed on-chain (P2PK, Taproot P2TR, or reused hash-based outputs like P2PKH/P2WPKH/P2WSH), making those keys first at risk to a future cryptographically relevant quantum computer.",
+      "url": "https://bitcoindatalabs.org/metrics/#bip-362-quantum-exposure"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Cold-Storage Key Rotation Lag",
+      "description": "The measured speed at which Bitcoin holders sweep exposed UTXOs to fresh keys following a wallet random-number-generator (RNG) or key-generation vulnerability disclosure.",
+      "url": "https://bitcoindatalabs.org/metrics/#cold-storage-key-rotation"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Bitcoin Mining Pool Concentration (HHI)",
+      "description": "The Herfindahl–Hirschman Index (sum of squared market shares) applied to Bitcoin mining pools' block production to quantify mining centralization over time.",
+      "url": "https://bitcoindatalabs.org/metrics/#mining-pool-hhi"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Bitcoin Core Maintainers & Merge Governance",
+      "description": "The small group of long-tenured open-source contributors entrusted with commit/merge keys to the bitcoin/bitcoin repository—acting as technical stewards rather than protocol rulers.",
+      "url": "https://bitcoindatalabs.org/metrics/#bitcoin-core-maintainers"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Bitcoin Core Review Health & Bus Factor",
+      "description": "Quantitative measures of contributor concentration, pull-request review throughput, concept/ACK breadth, and subsystem bus factor across the Bitcoin Core codebase.",
+      "url": "https://bitcoindatalabs.org/metrics/#bitcoin-core-bus-factor"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Bitcoin L2 Reserve Backing Ratio",
+      "description": "Cross-chain verification comparing unspent Bitcoin custody UTXOs locked in a sidechain or L2 federation against the total issued L2 token supply at matching block heights.",
+      "url": "https://bitcoindatalabs.org/metrics/#l2-reserve-backing"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Lightning Betweenness Centrality",
+      "description": "A graph-theory metric measuring how frequently a Lightning node lies on the shortest routing paths between all other node pairs—identifying critical payment routing bottlenecks.",
+      "url": "https://bitcoindatalabs.org/metrics/#lightning-betweenness-centrality"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Short Channel ID (SCID)",
+      "description": "A compact 64-bit identifier (`block_height × tx_index × output_index`, e.g. `840000x1234x0`) that uniquely locates any public Lightning Network channel's funding UTXO on the Bitcoin blockchain.",
+      "url": "https://bitcoindatalabs.org/metrics/#short-channel-id-scid"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Bitcoin Witness & Confidential Transaction Overhead",
+      "description": "The share of Bitcoin or Liquid block weight consumed by SegWit signatures, Taproot scripts, Ordinals witness payloads, or Confidential Transaction range proofs.",
+      "url": "https://bitcoindatalabs.org/metrics/#witness-data-overhead"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Lightning Routing Fee Rate (ppm & Base Fee)",
+      "description": "The fee a Lightning routing node charges to forward payments, expressed as a fixed base fee (millisatoshis) plus a proportional rate in parts per million (ppm, where 1,000 ppm = 0.1%).",
+      "url": "https://bitcoindatalabs.org/metrics/#lightning-routing-fee-ppm"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Bitcoin Open-Source Developer Funding",
+      "description": "The network of non-profit grantors (OpenSats, Brink, Spiral, HRF, Chaincode Labs, Btrust) and corporate sponsors supporting independent Bitcoin Core and Lightning protocol engineers.",
+      "url": "https://bitcoindatalabs.org/metrics/#bitcoin-dev-funding"
+    }
+  ]
+}
+    </script>
+    <style>
+      .hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.25rem; margin-top:1.5rem; }
+      .hub-card { background:var(--surface, rgba(255,255,255,.03)); border:1px solid var(--border, rgba(128,128,128,.22)); border-radius:12px; padding:1.35rem; }
+      .hub-card h3 { margin:0 0 .45rem; font-size:1.12rem; }
+      .hub-card p { margin:0 0 .75rem; font-size:.94rem; line-height:1.58; opacity:.88; }
+      .hub-meta { font-size:.82rem; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; opacity:.75; margin-bottom:.65rem; }
+      .hub-links { display:flex; flex-wrap:wrap; gap:.65rem; font-size:.88rem; font-weight:600; }
+      .hub-links a { color:var(--accent, #f7931a); text-decoration:none; }
+      .hub-links a:hover { text-decoration:underline; }
+      .code-box { background:#0f141c; color:#e6edf3; border:1px solid rgba(128,128,128,.28); border-radius:10px; padding:1rem 1.15rem; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86rem; line-height:1.5; }
+      .hub-table { width:100%; border-collapse:collapse; font-size:.92rem; margin-top:1rem; }
+      .hub-table th, .hub-table td { text-align:left; padding:.65rem .7rem; border-bottom:1px solid var(--border, rgba(128,128,128,.22)); vertical-align:top; }
+      .hub-table th { opacity:.72; font-weight:600; }
+      .metric-box { background:rgba(247,147,26,.08); border-left:3px solid #f7931a; padding:.65rem .85rem; border-radius:0 6px 6px 0; font-size:.88rem; margin:.65rem 0 .85rem; }
+    </style>
+</head>
+<body class="bdl-site">
+    <header id="site-header" class="site-header"></header>
+    <main>
+        <section class="page-hero">
+            <div class="wrap">
+                <p class="eyebrow">Empirical Reference</p>
+                <h1>Bitcoin &amp; Lightning metrics, backed by our own numbers.</h1>
+                <p>Sixteen core protocol, Lightning, mining, and security concepts—each paired with the live dashboard and dataset that measures it.</p>
+            </div>
+        </section>
+
+        <section class="band" style="padding-top:2.5rem;">
+            <div class="wrap">
+                <p style="max-width:74ch;">Every metric below is defined in plain English and anchored to an exact empirical measurement, live dashboard, or peer-cited arXiv paper produced by Bitcoin Data Labs.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin:1.25rem 0 2rem;"><a href="#plebrank" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">PlebRank</a><a href="#lightning-force-close-cost" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Lightning Channel Force-Close Cost</a><a href="#lightning-client-diversity" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Lightning Network Client Diversity</a><a href="#lightning-patch-lag" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Lightning Security Patch Lag</a><a href="#mempool-policy-adoption" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Bitcoin Mempool Policy Adoption</a><a href="#bip-362-quantum-exposure" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Bitcoin Quantum Exposure</a><a href="#cold-storage-key-rotation" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Cold-Storage Key Rotation Lag</a><a href="#mining-pool-hhi" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Bitcoin Mining Pool Concentration</a><a href="#bitcoin-core-maintainers" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Bitcoin Core Maintainers & Merge Governance</a><a href="#bitcoin-core-bus-factor" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Bitcoin Core Review Health & Bus Factor</a><a href="#l2-reserve-backing" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Bitcoin L2 Reserve Backing Ratio</a><a href="#lightning-betweenness-centrality" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Lightning Betweenness Centrality</a><a href="#short-channel-id-scid" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Short Channel ID</a><a href="#witness-data-overhead" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Bitcoin Witness & Confidential Transaction Overhead</a><a href="#lightning-routing-fee-ppm" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Lightning Routing Fee Rate</a><a href="#bitcoin-dev-funding" style="display:inline-block;padding:.3rem .65rem;border:1px solid rgba(128,128,128,.25);border-radius:999px;font-size:.84rem;text-decoration:none;color:inherit;">Bitcoin Open-Source Developer Funding</a></div>
+                <div class="hub-grid">
+                    <article class="hub-card" id="plebrank">
+                        <h3>PlebRank (Lightning Node Composite Rank)</h3>
+                        <p>A composite Lightning Network node ranking created by Bitcoin Data Labs that combines six graph signals: public capacity, channel count, betweenness centrality, capacity-weighted degree, eigenvector centrality, and custom PageRank.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> Ranks 7,000+ active public Lightning nodes daily; top hubs (ACINQ, Bitfinex, LNBiG, Strike, Kraken, Block/Spiral) combine high centrality with deep channel capacity.</div>
+                        <div class="hub-links"><a href="https://lightning.bitcoindatalabs.org/prank.html">PlebRank Leaderboard &rarr;</a><a href="https://lightning.bitcoindatalabs.org/nodes/">Top Nodes Directory &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="lightning-force-close-cost">
+                        <h3>Lightning Channel Force-Close Cost</h3>
+                        <p>The on-chain transaction fee, HTLC sweep cost, and CSV timelock capital delay incurred when a Lightning channel is closed unilaterally by broadcasting a commitment transaction instead of cooperatively.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> Across 973,581 public closes (2018–2026), force closes cost 2–6× cooperative closes and lock funds for days, yet fee spikes did not trigger cascading force-close waves (arXiv:2611.16311).</div>
+                        <div class="hub-links"><a href="/deep-dives/analyses/2026-11-lightning-force-closes/">Force-Close Paper Guide &rarr;</a><a href="https://doi.org/10.7910/DVN/MRZO6D">Dataverse Dataset &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="lightning-client-diversity">
+                        <h3>Lightning Network Client Diversity</h3>
+                        <p>The distribution of public Lightning Network nodes and routing capacity across distinct protocol implementations—primarily LND, Core Lightning (CLN), Eclair, and LDK.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> The 2026 CLN shutdown natural experiment showed systemic payment impact depends on whether an outage hits major routing hubs rather than raw node share (arXiv:2610.20952).</div>
+                        <div class="hub-links"><a href="/deep-dives/analyses/2026-11-client-diversity-explained/">Client Diversity Guide &rarr;</a><a href="https://lightning.bitcoindatalabs.org/stats/">Live Aggregate Share &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="lightning-patch-lag">
+                        <h3>Lightning Security Patch Lag</h3>
+                        <p>The elapsed time between a public Lightning security vulnerability advisory and measurable upgrades across public nodes inferred from gossip feature bits and release lines.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> Across 814 daily snapshots and 12 disclosures (2023–2026), operators upgraded on platform/node-box release schedules rather than advisory dates; 71% of flagged nodes still lagged year-old fixes (arXiv:2610.30350).</div>
+                        <div class="hub-links"><a href="/deep-dives/analyses/2026-11-who-patches-lightning/">Upgrade Dynamics Guide &rarr;</a><a href="/research.html">Research Hub &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="mempool-policy-adoption">
+                        <h3>Bitcoin Mempool Policy Adoption (TRUC / Package Relay / Full-RBF)</h3>
+                        <p>How quickly mining pools and reachable Bitcoin nodes adopt Bitcoin Core relay policy changes such as Full-RBF, 1p1c package relay, TRUC (v3) transactions, and minimum relay feerate changes.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> Across 7 policy changes (2024–2026) tracked across 22 pools, miners moved first when a rule paid (cutting fee floors 43 days before Core), while Lightning exit-safety rules took 8–20 months to reach 50% hashrate (arXiv:2611.39760).</div>
+                        <div class="hub-links"><a href="/deep-dives/analyses/2026-11-who-sets-mempool-policy/">Mempool Policy Guide &rarr;</a><a href="/bitcoin-mining-pools/">Mining Pool Profiler &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="bip-362-quantum-exposure">
+                        <h3>Bitcoin Quantum Exposure (BIP 362 Key-Level Supply)</h3>
+                        <p>The portion of circulating Bitcoin supply whose public key is already revealed on-chain (P2PK, Taproot P2TR, or reused hash-based outputs like P2PKH/P2WPKH/P2WSH), making those keys first at risk to a future cryptographically relevant quantum computer.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> As of Nov 30, 2026, 7.24M BTC (35.96% of supply) sat exposed at rest—73.3% from reused hash-based formats; early Dec rotation cut exposed stock by 878,277 BTC to 31.59% while 98.8% of P2PK stayed unspent (arXiv:2612.26891).</div>
+                        <div class="hub-links"><a href="/deep-dives/analyses/2026-12-do-holders-move-quantum-coins/">Quantum Exposure Guide &rarr;</a><a href="/research.html">Research Hub &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="cold-storage-key-rotation">
+                        <h3>Cold-Storage Key Rotation Lag</h3>
+                        <p>The measured speed at which Bitcoin holders sweep exposed UTXOs to fresh keys following a wallet random-number-generator (RNG) or key-generation vulnerability disclosure.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> Under active theft (Android 2013: 3.18× Week-1 rise; Coldcard 2026: 4.35× rise, 114,003 BTC excess), single-key holders reached half rotation by day 3 and multisig by days 5–6, while attackers swept 75.9% on day 0 (arXiv:2612.21075).</div>
+                        <div class="hub-links"><a href="/deep-dives/analyses/2026-12-when-holders-rotate-keys/">Key Rotation Guide &rarr;</a><a href="/key-rotation-data/events/coldcard-2026/docs/">Coldcard Forensics &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="mining-pool-hhi">
+                        <h3>Bitcoin Mining Pool Concentration (HHI)</h3>
+                        <p>The Herfindahl–Hirschman Index (sum of squared market shares) applied to Bitcoin mining pools' block production to quantify mining centralization over time.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> Tracks 183 historical and 25 currently active mining pools daily from genesis to tip, surfacing Top-3 dominance (~60%+) and rolling HHI trends.</div>
+                        <div class="hub-links"><a href="/bitcoin-mining-pools/">Mining Pool Profiler &rarr;</a><a href="/bitcoin-mining-pools/pools/foundry-usa/">Foundry USA Profile &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="bitcoin-core-maintainers">
+                        <h3>Bitcoin Core Maintainers & Merge Governance</h3>
+                        <p>The small group of long-tenured open-source contributors entrusted with commit/merge keys to the bitcoin/bitcoin repository—acting as technical stewards rather than protocol rulers.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> Tracks all active and emeritus Bitcoin Core maintainers, historical merge distribution, tenure, self-merge audits, and funding disclosures.</div>
+                        <div class="hub-links"><a href="https://network.bitcoindatalabs.org/maintainers.html">Bitcoin Core Maintainers &rarr;</a><a href="https://orange-dev.bitcoindatalabs.org/releases.html">Core Releases &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="bitcoin-core-bus-factor">
+                        <h3>Bitcoin Core Review Health & Bus Factor</h3>
+                        <p>Quantitative measures of contributor concentration, pull-request review throughput, concept/ACK breadth, and subsystem bus factor across the Bitcoin Core codebase.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> Published monthly in State of Bitcoin Core against a 12-month historical band alongside weekly IRC developer meeting archives.</div>
+                        <div class="hub-links"><a href="https://orange-dev.bitcoindatalabs.org/reports.html">State of Bitcoin Core &rarr;</a><a href="https://orange-dev.bitcoindatalabs.org/health.html">Review Health &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="l2-reserve-backing">
+                        <h3>Bitcoin L2 Reserve Backing Ratio</h3>
+                        <p>Cross-chain verification comparing unspent Bitcoin custody UTXOs locked in a sidechain or L2 federation against the total issued L2 token supply at matching block heights.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> L2 Watch audits Liquid Network at every block (2018–2026) with 78 automated cross-chain invariants, tracking reserve shortfalls, 59-day peg-out halts, and emergency 2-of-3 timelock exposure.</div>
+                        <div class="hub-links"><a href="/l2-watch/reserve.html">L2 Watch Reserves &rarr;</a><a href="/l2-watch/compare.html">L2 Comparison &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="lightning-betweenness-centrality">
+                        <h3>Lightning Betweenness Centrality</h3>
+                        <p>A graph-theory metric measuring how frequently a Lightning node lies on the shortest routing paths between all other node pairs—identifying critical payment routing bottlenecks.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> Computed daily across the full public Lightning gossip graph alongside eigenvector centrality, PageRank, and capacity-weighted degree.</div>
+                        <div class="hub-links"><a href="https://lightning.bitcoindatalabs.org/">Lightning Explorer &rarr;</a><a href="https://sorukumar.github.io/No-BS-LightningAnalytics/">No-BS Lightning Analytics &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="short-channel-id-scid">
+                        <h3>Short Channel ID (SCID)</h3>
+                        <p>A compact 64-bit identifier (`block_height × tx_index × output_index`, e.g. `840000x1234x0`) that uniquely locates any public Lightning Network channel's funding UTXO on the Bitcoin blockchain.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> Bitcoin Data Labs provides an instant browser-based SCID decoder plus full on-chain channel birth and close linking across 973k+ historical channels.</div>
+                        <div class="hub-links"><a href="/Tools/LNChannelIDDecoder/">SCID Decoder Tool &rarr;</a><a href="https://lightning.bitcoindatalabs.org/channel-explorer.html">Channel Explorer &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="witness-data-overhead">
+                        <h3>Bitcoin Witness & Confidential Transaction Overhead</h3>
+                        <p>The share of Bitcoin or Liquid block weight consumed by SegWit signatures, Taproot scripts, Ordinals witness payloads, or Confidential Transaction range proofs.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> L2 Watch measures 84.5% cryptographic proof byte overhead on Liquid Confidential Transactions; our Witness Decoder parses P2WPKH, P2WSH, Taproot, and inscription hex directly.</div>
+                        <div class="hub-links"><a href="/Tools/BitcoinWitnessDataDecoder/">Witness Data Decoder &rarr;</a><a href="/l2-watch/usage.html">L2 Privacy & Proofs &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="lightning-routing-fee-ppm">
+                        <h3>Lightning Routing Fee Rate (ppm & Base Fee)</h3>
+                        <p>The fee a Lightning routing node charges to forward payments, expressed as a fixed base fee (millisatoshis) plus a proportional rate in parts per million (ppm, where 1,000 ppm = 0.1%).</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> Tracked daily across all public channels and node profiles (min, median, mean, and max ppm and base fees) to benchmark liquidity pricing.</div>
+                        <div class="hub-links"><a href="https://lightning.bitcoindatalabs.org/stats/">Lightning Statistics &rarr;</a><a href="https://lightning.bitcoindatalabs.org/channel-explorer.html">Channel Explorer &rarr;</a></div>
+                    </article>
+                    <article class="hub-card" id="bitcoin-dev-funding">
+                        <h3>Bitcoin Open-Source Developer Funding</h3>
+                        <p>The network of non-profit grantors (OpenSats, Brink, Spiral, HRF, Chaincode Labs, Btrust) and corporate sponsors supporting independent Bitcoin Core and Lightning protocol engineers.</p>
+                        <div class="metric-box"><strong>What the data shows:</strong> Tracks public grants, sponsor-to-maintainer relationships, and contributor funding coverage across the Bitcoin ecosystem.</div>
+                        <div class="hub-links"><a href="/orange-funding-explorer/dashboard.html">Funding Explorer &rarr;</a><a href="/orange-ecosystem-map/">Ecosystem Map &rarr;</a></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer id="site-footer" class="site-footer"></footer>
+    <script src="/scripts/site.js?v=20261230"></script>
+</body>
+</html>

@@ -35,6 +35,14 @@ How does Bitcoin's open-source software reach the people who run it? Bitcoin and
 - [The Cryptography Express](https://bitcoindatalabs.org/TheCryptographyExpress/): What cryptography do I need to understand Bitcoin?
 - [No-BS Lightning Analytics](https://sorukumar.github.io/No-BS-LightningAnalytics/): How do I analyze the Lightning Network with code?
 
+## Open Data, Metrics & AI Agent Interface
+
+- [Bitcoin & Lightning MCP Server](https://bitcoindatalabs.org/mcp/): Zero-clone Python/DuckDB MCP server (`bitcoindatalabs-mcp`) for Claude, Cursor, Antigravity, and local agents
+- [Open Data Catalog & DOIs](https://bitcoindatalabs.org/data/): CC BY 4.0 Parquet datasets archived on Zenodo, Harvard Dataverse, Hugging Face, and GitHub
+- [Empirical Metrics Reference](https://bitcoindatalabs.org/metrics/): Plain-English definitions backed by live Bitcoin Data Labs measurements and arXiv studies
+- [Lightning Network Statistics](https://lightning.bitcoindatalabs.org/stats/): Live public network capacity, active nodes, channels, aggregate client share, and top PlebRank hubs
+- [Top Lightning Nodes & Operators](https://lightning.bitcoindatalabs.org/nodes/): Pre-rendered telemetry profiles for major Lightning operators and routing hubs
+
 ## Optional
 
 - [Research](https://bitcoindatalabs.org/research.html): the papers, with BibTeX for each

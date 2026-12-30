@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="max-image-preview:large">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; connect-src 'self' https:;">
+    <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <title>Open Bitcoin & Lightning Datasets (Parquet, Zenodo & Dataverse DOIs) | Bitcoin Data Labs</title>
+    <meta name="description" content="Download open CC BY 4.0 Bitcoin and Lightning Network Parquet datasets: 847 days of LN gossip, 974k channel closes, Bitcoin Core governance, mining pools, and Liquid L2 audits.">
+    <meta property="og:title" content="Open Bitcoin & Lightning Datasets (Parquet, Zenodo & Dataverse DOIs) | Bitcoin Data Labs">
+    <meta property="og:description" content="Download open CC BY 4.0 Bitcoin and Lightning Network Parquet datasets: 847 days of LN gossip, 974k channel closes, Bitcoin Core governance, mining pools, and Liquid L2 audits.">
+    <meta property="og:image" content="https://bitcoindatalabs.org/screenshots/og-card.png">
+    <meta property="og:url" content="https://bitcoindatalabs.org/data/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Bitcoindatalabs">
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/bdl.css?v=20261225">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="canonical" href="https://bitcoindatalabs.org/data/">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "name": "Bitcoin Data Labs Open Data Catalog",
+  "url": "https://bitcoindatalabs.org/data/",
+  "description": "Open CC BY 4.0 Parquet and JSON datasets covering Bitcoin Core development, daily Lightning Network gossip snapshots, 974k Lightning channel closes, mining pool attribution, and Liquid L2 audits.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://bitcoindatalabs.org/#organization",
+    "name": "Bitcoin Data Labs",
+    "url": "https://bitcoindatalabs.org/",
+    "nonprofitStatus": "Nonprofit501c3"
+  },
+  "dataset": [
+    {
+      "@type": "Dataset",
+      "name": "Daily Lightning Network Gossip Snapshots (847 days)",
+      "identifier": "https://doi.org/10.5281/zenodo.24292148",
+      "url": "https://huggingface.co/datasets/BitcoindataLabs/ln-gossip-daily"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Lightning Network Channel Force-Close Costs (2018-2026)",
+      "identifier": "https://doi.org/10.7910/DVN/MRZO6D",
+      "url": "https://github.com/bitcoindatalabs/ln-force-close-costs"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bitcoin Core Governance, BIPs & Developer Funding",
+      "identifier": "https://doi.org/10.7910/DVN/Z5PXG9",
+      "url": "https://github.com/bitcoindatalabs/orange-dev-data"
+    },
+    {
+      "@type": "Dataset",
+      "name": "L2 Data: Reproducible Audit of Bitcoin Layer-2 Systems (Liquid)",
+      "identifier": "https://doi.org/10.5281/zenodo.24429492",
+      "url": "https://github.com/bitcoindatalabs/l2-data"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Coldcard 2026 RNG Key-Rotation On-Chain Forensics",
+      "identifier": "https://doi.org/10.5281/zenodo.24844482",
+      "url": "https://bitcoindatalabs.org/key-rotation-data/events/coldcard-2026/docs/"
+    }
+  ]
+}
+    </script>
+    <style>
+      .hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.25rem; margin-top:1.5rem; }
+      .hub-card { background:var(--surface, rgba(255,255,255,.03)); border:1px solid var(--border, rgba(128,128,128,.22)); border-radius:12px; padding:1.35rem; }
+      .hub-card h3 { margin:0 0 .45rem; font-size:1.12rem; }
+      .hub-card p { margin:0 0 .75rem; font-size:.94rem; line-height:1.58; opacity:.88; }
+      .hub-meta { font-size:.82rem; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; opacity:.75; margin-bottom:.65rem; }
+      .hub-links { display:flex; flex-wrap:wrap; gap:.65rem; font-size:.88rem; font-weight:600; }
+      .hub-links a { color:var(--accent, #f7931a); text-decoration:none; }
+      .hub-links a:hover { text-decoration:underline; }
+      .code-box { background:#0f141c; color:#e6edf3; border:1px solid rgba(128,128,128,.28); border-radius:10px; padding:1rem 1.15rem; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86rem; line-height:1.5; }
+      .hub-table { width:100%; border-collapse:collapse; font-size:.92rem; margin-top:1rem; }
+      .hub-table th, .hub-table td { text-align:left; padding:.65rem .7rem; border-bottom:1px solid var(--border, rgba(128,128,128,.22)); vertical-align:top; }
+      .hub-table th { opacity:.72; font-weight:600; }
+      .metric-box { background:rgba(247,147,26,.08); border-left:3px solid #f7931a; padding:.65rem .85rem; border-radius:0 6px 6px 0; font-size:.88rem; margin:.65rem 0 .85rem; }
+    </style>
+</head>
+<body class="bdl-site">
+    <header id="site-header" class="site-header"></header>
+    <main>
+        <section class="page-hero">
+            <div class="wrap">
+                <p class="eyebrow">Open Data Lake</p>
+                <h1>Don't trust charts. Query the raw Bitcoin & Lightning data.</h1>
+                <p>Permanent Zenodo & Harvard Dataverse DOIs, Hugging Face Parquet tables, and zero-clone DuckDB / MCP access.</p>
+            </div>
+        </section>
+
+        <section class="band" style="padding-top:2.5rem;">
+            <div class="wrap">
+                <h2>Archival DOIs &amp; Open Repositories (CC BY 4.0)</h2>
+                <p style="max-width:74ch;">Every chart, dashboard, and arXiv paper published by Bitcoin Data Labs is backed by reproducible code and open Parquet/JSON datasets archived permanently on <strong>Zenodo</strong>, <strong>Harvard Dataverse</strong>, <strong>Hugging Face</strong>, and <strong>GitHub</strong>. Credit: <code>Source: Bitcoin Data Labs (bitcoindatalabs.org)</code>.</p>
+
+                <div class="hub-grid">
+                    <div class="hub-card">
+                        <div class="hub-meta">DOI: 10.5281/zenodo.24292148 · 4.50 GiB</div>
+                        <h3>Daily Lightning Network Gossip Snapshots</h3>
+                        <p>847+ daily public Lightning gossip graph snapshots, node profiles, PlebRank scores, channel policies, and weekly network state archives.</p>
+                        <div class="hub-links">
+                            <a href="https://doi.org/10.5281/zenodo.24292148" target="_blank" rel="noopener">Zenodo &nearr;</a>
+                            <a href="https://huggingface.co/datasets/BitcoindataLabs/ln-gossip-daily" target="_blank" rel="noopener">Hugging Face &nearr;</a>
+                            <a href="https://github.com/bitcoindatalabs/lightning-data" target="_blank" rel="noopener">GitHub &nearr;</a>
+                            <a href="https://lightning.bitcoindatalabs.org/stats/">Live Stats</a>
+                        </div>
+                    </div>
+                    <div class="hub-card">
+                        <div class="hub-meta">DOI: 10.7910/DVN/MRZO6D · 973,581 Closes</div>
+                        <h3>Lightning Channel Close &amp; Force-Close Dataset</h3>
+                        <p>On-chain classification of 973,581 public Lightning channel closes (2018–2026): mutual vs. force closes, fee ratios, lockup delays, and HTLC sweeps.</p>
+                        <div class="hub-links">
+                            <a href="https://doi.org/10.7910/DVN/MRZO6D" target="_blank" rel="noopener">Harvard Dataverse &nearr;</a>
+                            <a href="https://github.com/bitcoindatalabs/ln-force-close-costs" target="_blank" rel="noopener">GitHub &nearr;</a>
+                            <a href="/deep-dives/analyses/2026-11-lightning-force-closes/">Paper Guide</a>
+                        </div>
+                    </div>
+                    <div class="hub-card">
+                        <div class="hub-meta">DOI: 10.7910/DVN/Z5PXG9 · Weekly Refresh</div>
+                        <h3>Bitcoin Core Governance, BIPs &amp; Funding</h3>
+                        <p>Unified git-log telemetry, 69 releases, 220 BIPs, mailing list &amp; Delving Bitcoin discourse, IRC meeting summaries, and developer grant registries.</p>
+                        <div class="hub-links">
+                            <a href="https://doi.org/10.7910/DVN/Z5PXG9" target="_blank" rel="noopener">Harvard Dataverse &nearr;</a>
+                            <a href="https://github.com/bitcoindatalabs/orange-dev-data" target="_blank" rel="noopener">GitHub &nearr;</a>
+                            <a href="https://orange-dev.bitcoindatalabs.org/">Tracker</a>
+                            <a href="https://network.bitcoindatalabs.org/maintainers.html">Maintainers</a>
+                        </div>
+                    </div>
+                    <div class="hub-card">
+                        <div class="hub-meta">DOI: 10.5281/zenodo.24429492 · Daily Audit</div>
+                        <h3>L2 Data — Bitcoin Layer-2 Reserve Audit</h3>
+                        <p>Cross-chain Bitcoin-to-Liquid reserve reconciliation at every block, peg-in/peg-out latency, federation key transitions, and 78 automated invariants.</p>
+                        <div class="hub-links">
+                            <a href="https://doi.org/10.5281/zenodo.24429492" target="_blank" rel="noopener">Zenodo &nearr;</a>
+                            <a href="https://github.com/bitcoindatalabs/l2-data" target="_blank" rel="noopener">GitHub &nearr;</a>
+                            <a href="/l2-watch/">L2 Watch Dashboard</a>
+                        </div>
+                    </div>
+                    <div class="hub-card">
+                        <div class="hub-meta">Genesis to Tip · 183 Pools</div>
+                        <h3>Bitcoin Mining Pool Attribution Data</h3>
+                        <p>Block-by-block coinbase and payout attribution across 183 historical and active Bitcoin mining pools with rolling 30-day share and HHI concentration.</p>
+                        <div class="hub-links">
+                            <a href="https://github.com/bitcoindatalabs/mining-pools-data" target="_blank" rel="noopener">GitHub &nearr;</a>
+                            <a href="/bitcoin-mining-pools/">Pool Profiler</a>
+                        </div>
+                    </div>
+                    <div class="hub-card">
+                        <div class="hub-meta">DOI: 10.5281/zenodo.24844482 · Forensics</div>
+                        <h3>Key Rotation &amp; Post-Quantum Exposure Data</h3>
+                        <p>Reproducible chain datasets for wallet RNG disclosures (2013–2026 Coldcard drain) and BIP 362 key-level quantum exposure stocks and flows (2009–2026).</p>
+                        <div class="hub-links">
+                            <a href="https://doi.org/10.5281/zenodo.24844482" target="_blank" rel="noopener">Zenodo &nearr;</a>
+                            <a href="/key-rotation-data/events/coldcard-2026/docs/">Coldcard Forensics</a>
+                            <a href="/deep-dives/analyses/2026-12-do-holders-move-quantum-coins/">Quantum Study</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 style="margin-top:2.5rem;">Quickstart with DuckDB or MCP</h2>
+                <p>Query our Parquet files directly in Python/DuckDB or connect them to Claude/Cursor in one command via <a href="/mcp/">bitcoindatalabs-mcp</a>:</p>
+                <pre class="code-box">duckdb -c "SELECT pleb_rank, alias, round(total_capacity/1e8, 2) AS btc, total_channels
+FROM read_parquet('https://raw.githubusercontent.com/bitcoindatalabs/lightning-data/main/data/node_rank.parquet')
+ORDER BY pleb_rank LIMIT 10;"</pre>
+            </div>
+        </section>
+
+    </main>
+    <footer id="site-footer" class="site-footer"></footer>
+    <script src="/scripts/site.js?v=20261230"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="max-image-preview:large">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; connect-src 'self' https:;">
+    <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <title>Bitcoin & Lightning MCP Server (bitcoindatalabs-mcp) | Bitcoin Data Labs</title>
+    <meta name="description" content="Zero-clone Model Context Protocol (MCP) server for Bitcoin Core governance, Lightning Network PlebRank telemetry, mining pool HHI, 1,009 OSS repos, and arXiv security studies.">
+    <meta property="og:title" content="Bitcoin & Lightning MCP Server (bitcoindatalabs-mcp) | Bitcoin Data Labs">
+    <meta property="og:description" content="Zero-clone Model Context Protocol (MCP) server for Bitcoin Core governance, Lightning Network PlebRank telemetry, mining pool HHI, 1,009 OSS repos, and arXiv security studies.">
+    <meta property="og:image" content="https://bitcoindatalabs.org/screenshots/og-card.png">
+    <meta property="og:url" content="https://bitcoindatalabs.org/mcp/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Bitcoindatalabs">
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/bdl.css?v=20261225">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="canonical" href="https://bitcoindatalabs.org/mcp/">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "bitcoindatalabs-mcp",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Cross-platform (Python 3.11+)",
+  "url": "https://bitcoindatalabs.org/mcp/",
+  "codeRepository": "https://github.com/bitcoindatalabs/bitcoindatalabs-mcp",
+  "softwareVersion": "0.1.2",
+  "identifier": "https://doi.org/10.5281/zenodo.24285334",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "@id": "https://bitcoindatalabs.org/#organization",
+    "name": "Bitcoin Data Labs",
+    "url": "https://bitcoindatalabs.org/",
+    "nonprofitStatus": "Nonprofit501c3"
+  },
+  "description": "Zero-clone Model Context Protocol (MCP) server giving AI agents DuckDB access to Bitcoin Data Labs open telemetry, Lightning Network rankings, Bitcoin Core governance, mining pool HHI, and empirical security research."
+}
+    </script>
+    <style>
+      .hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.25rem; margin-top:1.5rem; }
+      .hub-card { background:var(--surface, rgba(255,255,255,.03)); border:1px solid var(--border, rgba(128,128,128,.22)); border-radius:12px; padding:1.35rem; }
+      .hub-card h3 { margin:0 0 .45rem; font-size:1.12rem; }
+      .hub-card p { margin:0 0 .75rem; font-size:.94rem; line-height:1.58; opacity:.88; }
+      .hub-meta { font-size:.82rem; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; opacity:.75; margin-bottom:.65rem; }
+      .hub-links { display:flex; flex-wrap:wrap; gap:.65rem; font-size:.88rem; font-weight:600; }
+      .hub-links a { color:var(--accent, #f7931a); text-decoration:none; }
+      .hub-links a:hover { text-decoration:underline; }
+      .code-box { background:#0f141c; color:#e6edf3; border:1px solid rgba(128,128,128,.28); border-radius:10px; padding:1rem 1.15rem; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86rem; line-height:1.5; }
+      .hub-table { width:100%; border-collapse:collapse; font-size:.92rem; margin-top:1rem; }
+      .hub-table th, .hub-table td { text-align:left; padding:.65rem .7rem; border-bottom:1px solid var(--border, rgba(128,128,128,.22)); vertical-align:top; }
+      .hub-table th { opacity:.72; font-weight:600; }
+      .metric-box { background:rgba(247,147,26,.08); border-left:3px solid #f7931a; padding:.65rem .85rem; border-radius:0 6px 6px 0; font-size:.88rem; margin:.65rem 0 .85rem; }
+    </style>
+</head>
+<body class="bdl-site">
+    <header id="site-header" class="site-header"></header>
+    <main>
+        <section class="page-hero">
+            <div class="wrap">
+                <p class="eyebrow">AI Agent Interface</p>
+                <h1>Query Bitcoin & Lightning telemetry directly from your AI agent.</h1>
+                <p>Zero-clone Python MCP server backed by DuckDB and open CC BY 4.0 Parquet datasets.</p>
+            </div>
+        </section>
+
+        <section class="band" style="padding-top:2.5rem;">
+            <div class="wrap">
+                <h2>Zero-Clone Bitcoin &amp; Lightning Data Inside Any AI Agent</h2>
+                <p style="max-width:74ch;"><strong>bitcoindatalabs-mcp</strong> lazily fetches only the Parquet and JSON slices your query needs from <code>github.com/bitcoindatalabs/*</code> and runs DuckDB in memory—giving Claude, Cursor, Antigravity, VS Code, and local open-weight agents direct, reproducible access to Bitcoin Core governance, 1,009 Bitcoin OSS repos, Lightning PlebRank leaderboards, mining pool concentration, and our arXiv security studies.</p>
+
+                <div class="hub-grid">
+                    <div class="hub-card">
+                        <h3>Claude Desktop / Cursor / Antigravity</h3>
+                        <p>Add to your MCP config (zero local repo clone required):</p>
+                        <pre class="code-box">{
+  "mcpServers": {
+    "bitcoindatalabs-mcp": {
+      "command": "uvx",
+      "args": ["bitcoindatalabs-mcp"]
+    }
+  }
+}</pre>
+                    </div>
+                    <div class="hub-card">
+                        <h3>Python / CLI Install</h3>
+                        <p>Install directly from PyPI and run via <code>bitcoindatalabs-mcp</code> or <code>bdl-mcp</code>:</p>
+                        <pre class="code-box">pip install bitcoindatalabs-mcp
+bdl-mcp</pre>
+                        <div class="hub-links" style="margin-top:1rem;">
+                            <a href="https://pypi.org/project/bitcoindatalabs-mcp/" target="_blank" rel="noopener">PyPI Package &nearr;</a>
+                            <a href="https://github.com/bitcoindatalabs/bitcoindatalabs-mcp" target="_blank" rel="noopener">GitHub Source &nearr;</a>
+                            <a href="https://glama.ai/mcp/servers/bitcoindatalabs/bitcoindatalabs-mcp" target="_blank" rel="noopener">Glama Registry &nearr;</a>
+                            <a href="https://doi.org/10.5281/zenodo.24285334" target="_blank" rel="noopener">Zenodo DOI &nearr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 style="margin-top:2.75rem;">Datasets &amp; Empirical Tools Exposed</h2>
+                <div style="overflow-x:auto;">
+                <table class="hub-table">
+                    <thead><tr><th>Domain / Repository</th><th>MCP Tools</th><th>Coverage</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Lightning Network Telemetry</strong><br><a href="https://lightning.bitcoindatalabs.org/">lightning.bitcoindatalabs.org</a></td><td><code>get_ln_network_snapshot</code></td><td>Weekly snapshots + DuckDB PlebRank leaderboard (<code>node_rank.parquet</code>)</td></tr>
+                        <tr><td><strong>Lightning Security Research</strong><br><a href="/research.html">arXiv:2610.20952 · 2610.30350 · 2611.16311</a></td><td><code>get_ln_client_diversity</code>, <code>get_ln_upgrade_dynamics</code>, <code>get_ln_force_close_costs</code></td><td>857 gossip snapshots, 12 security disclosures, 973,581 traced channel closes (2018–2026)</td></tr>
+                        <tr><td><strong>Bitcoin Core Governance &amp; BIPs</strong><br><a href="https://orange-dev.bitcoindatalabs.org/">orange-dev.bitcoindatalabs.org</a></td><td><code>get_core_dev_health</code>, <code>get_bips_summary</code></td><td>Monthly State of Bitcoin Core KPIs, review health, maintainers, and 220 BIPs</td></tr>
+                        <tr><td><strong>Bitcoin Ecosystem &amp; Funding</strong><br><a href="/orange-funding-explorer/dashboard.html">Funding &amp; Ecosystem Map</a></td><td><code>get_ecosystem_repos</code>, <code>get_developer_funding</code></td><td>1,009 Bitcoin open-source repositories, grant organizations, and contributor funding</td></tr>
+                        <tr><td><strong>Mining Pool Concentration</strong><br><a href="/bitcoin-mining-pools/">Mining Pool Profiler</a></td><td><code>get_mining_pools</code></td><td>Genesis-to-tip block attribution, 30-day market shares, HHI concentration, and pool profiles</td></tr>
+                        <tr><td><strong>On-Chain Forensics &amp; Research Catalog</strong><br><a href="/data/">Open Data Lake</a></td><td><code>list_datasets</code>, <code>get_research_papers</code></td><td>Full DOI registry, BibTeX citations, and aggregate forensic benchmarks</td></tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer id="site-footer" class="site-footer"></footer>
+    <script src="/scripts/site.js?v=20261230"></script>
+</body>
+</html>
