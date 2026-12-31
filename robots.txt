@@ -4,3 +4,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://bitcoindatalabs.org/sitemap.xml
+Sitemap: https://bitcoindatalabs.org/bitcoin-mining-pools/sitemap.xml

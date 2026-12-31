@@ -555,7 +555,20 @@
 </head>
 
 <body class="bdl-site">
-    <header id="site-header" class="site-header"></header>
+    <header id="site-header" class="site-header">
+            <!-- Static copy of renderHeader() in scripts/site.js, for crawlers that don't run JavaScript. Keep the two in step. -->
+            <div class="sh-inner">
+                <a class="sh-logo" href="/" aria-label="Bitcoin Data Labs home">
+                    <img src="/assets/brand/bdl-logo-tight.svg" alt="Bitcoin Data Labs" width="148" height="33">
+                </a>
+                <nav class="sh-nav" id="sh-nav" aria-label="Main"><a href="/work.html">Work</a><a href="/research.html" aria-current="page">Research</a><a href="/metrics/">Metrics</a><a href="/data/">Open Data</a><a href="/mcp/">MCP</a></nav>
+                <div class="sh-actions">
+                    <a class="sh-icon" href="https://github.com/bitcoindatalabs" aria-label="Bitcoin Data Labs on GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a class="btn btn-primary sh-cta" href="/support.html">Support</a>
+                    <button class="sh-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sh-nav"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+    </header>
 
     <main>
         <section class="page-hero">
@@ -855,7 +868,7 @@
     <footer id="site-footer" class="site-footer"></footer>
 
     <script src="scripts/papers.js?v=20261023"></script>
-    <script src="scripts/site.js?v=20261023"></script>
+    <script src="/scripts/site.js?v=20261230b"></script>
     <script>
         (function () {
             const papers = window.BDL_PAPERS || [];

@@ -12,7 +12,7 @@
 
     const SOURCES = {
         core: 'https://orange-dev.bitcoindatalabs.org/data/monthly_snapshots/latest.json',
-        lightning: 'https://lightning.bitcoindatalabs.org/data/weekly_snapshots/latest.json',
+        lightning: 'https://bitcoindatalabs.org/lightning-data/data/weekly_snapshots/latest.json',
         meetings: 'https://twib.bitcoindatalabs.org/data/meetings.json',
     };
     const ASSETS = 'https://raw.githubusercontent.com/bitcoindatalabs/bdl-report-assets/main';
@@ -106,8 +106,8 @@
                         <a href="https://orange-dev.bitcoindatalabs.org/">Orange Dev</a>
                         <a href="https://lightning.bitcoindatalabs.org/">Lightning</a>
                         <a href="https://bitcoindatalabs.org/l2-watch/">L2 Watch</a>
-                        <a href="index.html#research">Research &amp; Forensics</a>
-                        <a href="index.html#learn">Learn</a>
+                        <a href="/#research">Research &amp; Forensics</a>
+                        <a href="/#learn">Learn</a>
                         <a href="/work.html">All work</a>
                     </div>
                     <div class="sf-col">
@@ -116,11 +116,14 @@
                         <a href="https://orange-dev.bitcoindatalabs.org/reports.html">State of Bitcoin Core</a>
                         <a href="https://twib.bitcoindatalabs.org/">This Week in Bitcoin</a>
                         <a href="https://bitcoindatalabs.org/deep-dives/">Deep Dives</a>
-                        <a href="index.html#data">Open data</a>
+                        <a href="/#data">Open data</a>
+                        <a href="/data/">Data catalog &amp; DOIs</a>
+                        <a href="/metrics/">Metrics reference</a>
+                        <a href="/mcp/">MCP server</a>
                     </div>
                     <div class="sf-col">
                         <h4>Organization</h4>
-                        <a href="index.html#about">About</a>
+                        <a href="/#about">About</a>
                         <a href="/support.html">Support the lab</a>
                         <a href="mailto:${CONTACT}">Contact</a>
                     </div>
@@ -227,10 +230,15 @@
         set('ln-nodes', fmt(m.active_nodes));
         set('ln-channels', fmt(m.active_channels));
         set('ln-capacity', fmt(Math.round(btc)));
-        set('ln-tor', `${m.tor_pct}%`);
         set('ln-opened', fmt(m.new_channels_7d));
         set('ln-closed', fmt(m.closed_channels_7d));
-        set('ln-week', `${d.date_range.start_formatted} – ${d.date_range.end_formatted}`);
+        const week = `${d.date_range.start_formatted} – ${d.date_range.end_formatted}`;
+        set('ln-week', week);
+        // Weekly snapshots can omit tor_pct. The Tor figure and its own date only move together.
+        if (m.tor_pct != null) {
+            set('ln-tor', `${m.tor_pct}%`);
+            set('ln-tor-week', week);
+        }
         if (m.delta_capacity_btc_7d != null) {
             const v = m.delta_capacity_btc_7d;
             set('ln-capacity-delta', `<span class="delta ${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${v.toFixed(1)} BTC</span>`, true);

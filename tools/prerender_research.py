@@ -131,6 +131,14 @@ def llms_txt(papers: list, series: dict, projects: list, about: str) -> str:
         lines.append(f'- [{x["name"]}]({absolute(x["url"])}): {x.get("question") or x["desc"]}')
     lines += [
         '',
+        '## Open Data, Metrics & AI Agent Interface',
+        '',
+        '- [Bitcoin & Lightning MCP Server (v1.1)](https://bitcoindatalabs.org/mcp/): Zero-install Remote MCP (`https://mcp.bitcoindatalabs.org/mcp`) for Claude.ai, ChatGPT, and Claude Desktop plus local `uvx bitcoindatalabs-mcp@latest` — 13 verified remote/local tools + 2 local DuckDB SQL tools (`describe_table`, `query_sql`) over 14 SHA-256 Parquet tables covering Core PRs, TWIB, Weekly/Monthly LN reports, Liquid L2 audit, 2009–2026 mining HHI, 1,009 OSS repos, funding, and 6 arXiv cs.CR studies',
+        '- [Open Data Catalog & DOIs](https://bitcoindatalabs.org/data/): CC BY 4.0 Parquet datasets archived on Zenodo, Harvard Dataverse, Hugging Face, and GitHub. Data lake and verification architecture: https://bitcoindatalabs.org/data/#architecture',
+        '- [Empirical Metrics Reference](https://bitcoindatalabs.org/metrics/): Plain-English definitions backed by live Bitcoin Data Labs measurements and arXiv studies',
+        '- [Lightning Network Statistics](https://lightning.bitcoindatalabs.org/stats/): Live public network capacity, active nodes, channels, aggregate client share, and top PlebRank hubs',
+        '- [Top Lightning Nodes & Operators](https://lightning.bitcoindatalabs.org/nodes/): Pre-rendered telemetry profiles for major Lightning operators and routing hubs',
+        '',
         '## Optional',
         '',
         f'- [Research]({SITE}research.html): the papers, with BibTeX for each',
