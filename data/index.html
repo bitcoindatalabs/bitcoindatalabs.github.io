@@ -7,10 +7,10 @@
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; connect-src 'self' https:;">
     <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-    <title>Open Bitcoin & Lightning Datasets (Parquet, Zenodo & Dataverse DOIs) | Bitcoin Data Labs</title>
-    <meta name="description" content="Download open CC BY 4.0 Bitcoin and Lightning Network Parquet datasets: 847 days of LN gossip, 974k channel closes, Bitcoin Core governance, mining pools, and Liquid L2 audits.">
-    <meta property="og:title" content="Open Bitcoin & Lightning Datasets (Parquet, Zenodo & Dataverse DOIs) | Bitcoin Data Labs">
-    <meta property="og:description" content="Download open CC BY 4.0 Bitcoin and Lightning Network Parquet datasets: 847 days of LN gossip, 974k channel closes, Bitcoin Core governance, mining pools, and Liquid L2 audits.">
+    <title>Open Bitcoin &amp; Lightning Datasets &amp; Data Architecture (Parquet, DOIs, MCP) | Bitcoin Data Labs</title>
+    <meta name="description" content="Download open CC BY 4.0 Bitcoin and Lightning Network Parquet datasets, inspect our verifiable SHA-256 open-data &amp; MCP architecture, and query 14 Parquet tables via DuckDB or MCP.">
+    <meta property="og:title" content="Open Bitcoin &amp; Lightning Datasets &amp; Data Architecture | Bitcoin Data Labs">
+    <meta property="og:description" content="Open CC BY 4.0 Parquet and JSON datasets, SHA-256-verified data lineage architecture, permanent Zenodo &amp; Dataverse DOIs, and zero-clone DuckDB / MCP access.">
     <meta property="og:image" content="https://bitcoindatalabs.org/screenshots/og-card.png">
     <meta property="og:url" content="https://bitcoindatalabs.org/data/">
     <meta property="og:type" content="website">
@@ -25,9 +25,9 @@
 {
   "@context": "https://schema.org",
   "@type": "DataCatalog",
-  "name": "Bitcoin Data Labs Open Data Catalog",
+  "name": "Bitcoin Data Labs Open Data Catalog & Architecture",
   "url": "https://bitcoindatalabs.org/data/",
-  "description": "Open CC BY 4.0 Parquet and JSON datasets covering Bitcoin Core development, daily Lightning Network gossip snapshots, 974k Lightning channel closes, mining pool attribution, and Liquid L2 audits.",
+  "description": "Open CC BY 4.0 Parquet and JSON datasets covering Bitcoin Core development, 1,009 OSS repos, daily Lightning Network snapshots, 974k Lightning channel closes, mining pool attribution, Liquid L2 audits, and SHA-256-verified MCP data releases.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "publisher": {
     "@type": "Organization",
@@ -39,9 +39,9 @@
   "dataset": [
     {
       "@type": "Dataset",
-      "name": "Daily Lightning Network Gossip Snapshots (847 days)",
+      "name": "Daily Lightning Network Gossip Snapshots & Static CDN",
       "identifier": "https://doi.org/10.5281/zenodo.24292148",
-      "url": "https://huggingface.co/datasets/BitcoindataLabs/ln-gossip-daily"
+      "url": "https://bitcoindatalabs.org/lightning-data/"
     },
     {
       "@type": "Dataset",
@@ -57,6 +57,11 @@
     },
     {
       "@type": "Dataset",
+      "name": "Bitcoin Open-Source Ecosystem Telemetry (1,009 Repos & 55K+ Developers)",
+      "url": "https://github.com/bitcoindatalabs/orange-eco-data"
+    },
+    {
+      "@type": "Dataset",
       "name": "L2 Data: Reproducible Audit of Bitcoin Layer-2 Systems (Liquid)",
       "identifier": "https://doi.org/10.5281/zenodo.24429492",
       "url": "https://github.com/bitcoindatalabs/l2-data"
@@ -66,24 +71,112 @@
       "name": "Coldcard 2026 RNG Key-Rotation On-Chain Forensics",
       "identifier": "https://doi.org/10.5281/zenodo.24844482",
       "url": "https://bitcoindatalabs.org/key-rotation-data/events/coldcard-2026/docs/"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bitcoin Data Labs Unified MCP Warehouse (409 JSON Shards & 14 SHA-256 Parquet Tables)",
+      "url": "https://github.com/bitcoindatalabs/mcp-data"
     }
   ]
 }
     </script>
     <style>
-      .hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.25rem; margin-top:1.5rem; }
-      .hub-card { background:var(--surface, rgba(255,255,255,.03)); border:1px solid var(--border, rgba(128,128,128,.22)); border-radius:12px; padding:1.35rem; }
+      .hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px, 100%),1fr)); gap:1.25rem; margin-block-start:1.5rem; }
+      .hub-card { background:var(--surface, rgba(255,255,255,.03)); border:1px solid var(--border, rgba(128,128,128,.22)); border-radius:12px; padding:1.35rem; min-inline-size:0; }
       .hub-card h3 { margin:0 0 .45rem; font-size:1.12rem; }
       .hub-card p { margin:0 0 .75rem; font-size:.94rem; line-height:1.58; opacity:.88; }
-      .hub-meta { font-size:.82rem; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; opacity:.75; margin-bottom:.65rem; }
+      .hub-meta { font-size:.82rem; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; opacity:.75; margin-block-end:.65rem; }
       .hub-links { display:flex; flex-wrap:wrap; gap:.65rem; font-size:.88rem; font-weight:600; }
       .hub-links a { color:var(--accent, #f7931a); text-decoration:none; }
       .hub-links a:hover { text-decoration:underline; }
-      .code-box { background:#0f141c; color:#e6edf3; border:1px solid rgba(128,128,128,.28); border-radius:10px; padding:1rem 1.15rem; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86rem; line-height:1.5; }
-      .hub-table { width:100%; border-collapse:collapse; font-size:.92rem; margin-top:1rem; }
-      .hub-table th, .hub-table td { text-align:left; padding:.65rem .7rem; border-bottom:1px solid var(--border, rgba(128,128,128,.22)); vertical-align:top; }
-      .hub-table th { opacity:.72; font-weight:600; }
-      .metric-box { background:rgba(247,147,26,.08); border-left:3px solid #f7931a; padding:.65rem .85rem; border-radius:0 6px 6px 0; font-size:.88rem; margin:.65rem 0 .85rem; }
+      .code-box { background:#0f141c; color:#e6edf3; border:1px solid rgba(128,128,128,.28); border-radius:10px; padding:1rem 1.15rem; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.85rem; line-height:1.55; }
+      .metric-box { background:rgba(247,147,26,.08); border-inline-start:3px solid #f7931a; padding:.85rem 1rem; border-radius:0 8px 8px 0; font-size:.9rem; line-height:1.58; margin-block:1.25rem; }
+
+      /* Live Freshness Strip (reserved min-block-size prevents CLS) */
+      .health-strip {
+        display:flex; flex-wrap:wrap; align-items:center; gap:.55rem .9rem;
+        min-block-size:3.1rem; padding:.75rem 1rem; margin-block:1.25rem 1.5rem;
+        background:var(--surface, rgba(255,255,255,.03));
+        border:1px solid var(--border, rgba(128,128,128,.24));
+        border-radius:10px; font-size:.84rem;
+        font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      }
+      .health-dot { inline-size:.6rem; block-size:.6rem; border-radius:50%; background:#22c55e; display:inline-block; flex:none; }
+      .health-dot.loading { background:#f7931a; }
+      .health-pill {
+        background:rgba(128,128,128,.12); border:1px solid rgba(128,128,128,.2);
+        border-radius:999px; padding:.18rem .55rem; font-size:.78rem; white-space:nowrap;
+      }
+      .health-strip a { color:var(--accent, #f7931a); text-decoration:none; margin-inline-start:auto; font-weight:600; }
+      .health-strip a:hover { text-decoration:underline; }
+
+      /* 3-Stage Data Lineage Architecture Diagram (Container Query Responsive) */
+      .arch-shell { container: arch / inline-size; margin-block:1.25rem 1.75rem; }
+      .arch-flow {
+        display:grid;
+        grid-template-columns:1fr;
+        gap:1rem;
+      }
+      @container arch (inline-size >= 780px) {
+        .arch-flow {
+          grid-template-columns:repeat(3, minmax(0, 1fr));
+          gap:1.15rem;
+        }
+      }
+      .arch-stage {
+        display:flex; flex-direction:column; gap:.65rem; min-inline-size:0;
+        background:var(--surface, rgba(255,255,255,.025));
+        border:1px solid var(--border, rgba(128,128,128,.24));
+        border-radius:12px; padding:1.1rem;
+      }
+      .arch-stage-head {
+        display:flex; align-items:center; gap:.55rem;
+        font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+        color:var(--accent, #f7931a);
+        padding-block-end:.5rem; border-block-end:1px solid var(--border, rgba(128,128,128,.2));
+      }
+      .arch-step {
+        display:inline-grid; place-items:center;
+        inline-size:1.35rem; block-size:1.35rem; border-radius:999px;
+        background:rgba(247,147,26,.16); color:var(--accent, #f7931a); font-size:.76rem; flex:none;
+      }
+      .arch-node {
+        border:1px solid var(--border, rgba(128,128,128,.2));
+        border-radius:8px; padding:.68rem .8rem; min-inline-size:0;
+        background:rgba(128,128,128,.04);
+      }
+      .arch-node.highlight {
+        border-color:rgba(247,147,26,.55);
+        background:rgba(247,147,26,.07);
+      }
+      .arch-node strong { display:block; font-size:.9rem; margin-block-end:.2rem; }
+      .arch-node span { display:block; font-size:.82rem; line-height:1.45; opacity:.84; overflow-wrap:anywhere; }
+      .arch-node code { font-size:.78rem; }
+
+      /* Accessible Responsive Table (modern-web-guidance pattern) */
+      .table-wrapper {
+        overflow:auto; max-inline-size:100%; container-type:inline-size;
+        border:1px solid var(--border, rgba(128,128,128,.22)); border-radius:10px;
+        margin-block:1rem 1.5rem;
+      }
+      .hub-table { width:100%; border-collapse:separate; border-spacing:0; font-size:.89rem; min-inline-size:660px; }
+      .hub-table caption {
+        text-align:left; font-weight:600; font-size:.86rem; padding:.75rem .9rem;
+        border-block-end:1px solid var(--border, rgba(128,128,128,.22)); opacity:.85;
+      }
+      .hub-table th, .hub-table td {
+        text-align:left; padding:.7rem .85rem;
+        border-block-end:1px solid var(--border, rgba(128,128,128,.18));
+        vertical-align:top; line-height:1.5;
+      }
+      .hub-table thead th { font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; opacity:.75; background:rgba(128,128,128,.06); }
+      .hub-table tbody tr:last-child th, .hub-table tbody tr:last-child td { border-block-end:none; }
+      .hub-table a { color:var(--accent, #f7931a); text-decoration:none; font-weight:600; }
+      .hub-table a:hover { text-decoration:underline; }
+
+      .trust-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap:.85rem; margin-block:1rem 1.5rem; }
+      .trust-item { border:1px solid var(--border, rgba(128,128,128,.22)); border-radius:10px; padding:.9rem 1rem; font-size:.87rem; line-height:1.5; }
+      .trust-item strong { display:block; margin-block-end:.25rem; color:var(--accent, #f7931a); font-size:.86rem; }
     </style>
 </head>
 <body class="bdl-site">
@@ -91,23 +184,184 @@
     <main>
         <section class="page-hero">
             <div class="wrap">
-                <p class="eyebrow">Open Data Lake</p>
-                <h1>Don't trust charts. Query the raw Bitcoin & Lightning data.</h1>
-                <p>Permanent Zenodo & Harvard Dataverse DOIs, Hugging Face Parquet tables, and zero-clone DuckDB / MCP access.</p>
+                <p class="eyebrow">Open Data Lake &amp; Verifiable Architecture</p>
+                <h1>Don't trust charts. Query the raw Bitcoin &amp; Lightning data.</h1>
+                <p>Permanent Zenodo &amp; Harvard Dataverse DOIs, SHA-256-verified Parquet releases, a static Lightning CDN, and zero-install MCP / DuckDB access.</p>
+                <div class="hub-links" style="margin-block-start:1rem;">
+                    <a href="#architecture">Data Lineage &amp; Architecture &darr;</a>
+                    <a href="#datasets">Archival DOIs &amp; Repos &darr;</a>
+                    <a href="#quickstart">DuckDB &amp; MCP Quickstart &darr;</a>
+                    <a href="/mcp/">Connect AI via MCP &rarr;</a>
+                </div>
             </div>
         </section>
 
-        <section class="band" style="padding-top:2.5rem;">
+        <section class="band" id="architecture" style="padding-top:2.25rem;">
+            <div class="wrap">
+                <h2>Open-Data &amp; MCP Architecture</h2>
+                <p style="max-width:78ch;">Bitcoin Data Labs separates <strong>independent empirical ingestion</strong>, <strong>domain-specific public data repositories</strong>, <strong>immutable SHA-256 binary releases</strong>, and <strong>stateless web &amp; AI delivery</strong>. Every dashboard, weekly report, and AI answer traces back to an auditable public artifact.</p>
+
+                <!-- Live Freshness Strip populated from https://mcp.bitcoindatalabs.org/health -->
+                <div class="health-strip" id="live-health-bar" role="status" aria-live="polite">
+                    <span class="health-dot loading" id="health-dot" aria-hidden="true"></span>
+                    <span id="health-summary">Checking live data freshness from mcp.bitcoindatalabs.org/health&hellip;</span>
+                    <span id="health-pills" style="display:inline-flex;flex-wrap:wrap;gap:.4rem;"></span>
+                    <a href="https://mcp.bitcoindatalabs.org/manifest.json" target="_blank" rel="noopener">manifest.json &nearr;</a>
+                </div>
+
+                <!-- Visual 3-Stage Architecture Flow -->
+                <figure class="arch-shell" aria-labelledby="arch-caption">
+                    <div class="arch-flow">
+                        <div class="arch-stage">
+                            <div class="arch-stage-head"><span class="arch-step">1</span> Empirical Ingestion</div>
+                            <div class="arch-node">
+                                <strong>Bitcoin Core &amp; Governance</strong>
+                                <span>Git history, merged PRs, reviews, 220 BIPs, Core Dev IRC logs, Delving Bitcoin, and developer grant registries.</span>
+                            </div>
+                            <div class="arch-node">
+                                <strong>Bitcoin OSS Ecosystem</strong>
+                                <span>1,009 open-source Bitcoin &amp; Lightning repositories, security posture, issue health, and 55K+ contributors.</span>
+                            </div>
+                            <div class="arch-node">
+                                <strong>Lightning Network Gossip &amp; Chain</strong>
+                                <span>Daily public gossip snapshots, PlebRank centrality, routing fee policies, and on-chain channel close scans.</span>
+                            </div>
+                            <div class="arch-node">
+                                <strong>Bitcoin L1 Mining &amp; Liquid L2</strong>
+                                <span>982K+ genesis-to-tip mining pool attributions and cross-chain Liquid reserve &amp; peg-out audits.</span>
+                            </div>
+                        </div>
+
+                        <div class="arch-stage">
+                            <div class="arch-stage-head"><span class="arch-step">2</span> Canonical Public Data Layer</div>
+                            <div class="arch-node">
+                                <strong><code>orange-dev-data</code> + <code>this-week-in-bitcoin</code></strong>
+                                <span>Structured JSON feeds for Core PR velocity, maintainers, BIPs, IRC meetings, and monthly/weekly reports.</span>
+                            </div>
+                            <div class="arch-node">
+                                <strong><code>orange-eco-data</code></strong>
+                                <span>Ecosystem JSONs + compact <code>ecosystem_developers.parquet</code> (5 MB ZSTD for 55K+ developers).</span>
+                            </div>
+                            <div class="arch-node">
+                                <strong><code>lightning-data</code> (Releases + Pages CDN)</strong>
+                                <span>Text JSON reports on <code>main</code>; daily Parquets &amp; graph JSONs in dated <code>ln-YYYY-MM-DD</code> Releases served with CORS at <code>/lightning-data/data/</code>.</span>
+                            </div>
+                            <div class="arch-node">
+                                <strong><code>mining-pools-data</code> + <code>l2-data</code></strong>
+                                <span>Genesis-to-tip mining Parquets, Liquid daily reserve reconciliation, plus permanent Zenodo &amp; Dataverse DOIs.</span>
+                            </div>
+                            <div class="arch-node highlight">
+                                <strong><code>mcp-data</code> (Privacy-Gated Warehouse)</strong>
+                                <span><strong>409 SHA-256 JSON shards</strong> + atomic <code>manifest.json</code> + dated <code>data-YYYY-MM-DD</code> Releases holding <strong>14 allowlisted Parquets</strong> (18.4 MB).</span>
+                            </div>
+                        </div>
+
+                        <div class="arch-stage">
+                            <div class="arch-stage-head"><span class="arch-step">3</span> Dashboards &amp; Dual-Channel MCP</div>
+                            <div class="arch-node">
+                                <strong>Interactive Web Dashboards</strong>
+                                <span>Frontend-only static sites (<code>orange-dev</code>, <code>twib</code>, <code>lightning</code>, <code>l2-watch</code>, <code>ecosystem-map</code>) fetching directly from canonical data repos &amp; CDNs.</span>
+                            </div>
+                            <div class="arch-node highlight">
+                                <strong>Remote MCP (Zero Install · Edge)</strong>
+                                <span><code>https://mcp.bitcoindatalabs.org/mcp</code> — Stateless Streamable HTTP serving <strong>13 verified tools</strong> for newsrooms (Claude.ai, ChatGPT, Claude Desktop).</span>
+                            </div>
+                            <div class="arch-node highlight">
+                                <strong>Local MCP CLI (<code>uvx</code> + DuckDB SQL)</strong>
+                                <span><code>uvx bitcoindatalabs-mcp@latest</code> — Identical 13 core tools <em>plus</em> sandboxed <code>describe_table</code> &amp; <code>query_sql</code> over 14 SHA-256-verified Parquets.</span>
+                            </div>
+                            <div class="arch-node">
+                                <strong>Direct Researcher &amp; Agent Access</strong>
+                                <span>Query Parquet endpoints straight from DuckDB, Python, or R, or cite permanent Zenodo / Harvard Dataverse DOIs.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <figcaption id="arch-caption" style="font-size:.84rem;opacity:.75;margin-block-start:.65rem;">
+                        Figure 1: End-to-end Bitcoin Data Labs lineage — from independent empirical ingestion to versioned public repositories, static CDNs, live dashboards, and dual-channel MCP delivery. Full developer specification: <a href="https://github.com/bitcoindatalabs/mcp-data/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener" style="color:var(--accent,#f7931a);">mcp-data/ARCHITECTURE.md &nearr;</a>.
+                    </figcaption>
+                </figure>
+
+                <!-- Accessible Public Repository & Served Files Table -->
+                <div tabindex="0" role="region" aria-labelledby="arch-table-caption" class="table-wrapper">
+                    <table class="hub-table">
+                        <caption id="arch-table-caption">Canonical Public Data Repositories, Served Files &amp; Delivery Channels</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Domain</th>
+                                <th scope="col">Canonical Repository</th>
+                                <th scope="col">Primary Public Files</th>
+                                <th scope="col">Delivery &amp; Cadence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Bitcoin Core &amp; TWIB</th>
+                                <td><a href="https://github.com/bitcoindatalabs/orange-dev-data" target="_blank" rel="noopener">orange-dev-data</a> · <a href="https://github.com/bitcoindatalabs/this-week-in-bitcoin" target="_blank" rel="noopener">twib</a></td>
+                                <td><code>bips_ui.json</code>, <code>stats_maintainers.json</code>, <code>meetings.json</code>, monthly &amp; weekly report JSONs</td>
+                                <td>GitHub Raw + Pages · Weekly &amp; month-end</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Bitcoin OSS Ecosystem</th>
+                                <td><a href="https://github.com/bitcoindatalabs/orange-eco-data" target="_blank" rel="noopener">orange-eco-data</a></td>
+                                <td><code>ecosystem_developers.parquet</code> (55K+ devs, 5 MB ZSTD), <code>project_profiles.json</code>, <code>security_posture.json</code>, <code>monthly_trends.json</code></td>
+                                <td>GitHub Raw + Ecosystem Map · Periodic batch</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Lightning Network</th>
+                                <td><a href="https://github.com/bitcoindatalabs/lightning-data" target="_blank" rel="noopener">lightning-data</a></td>
+                                <td><strong>Text JSONs:</strong> <code>daily_snapshot.json</code>, <code>reports/manifest.json</code>, <code>spotlight_nodes.json</code><br><strong>Dated Releases (<code>ln-YYYY-MM-DD</code>):</strong> <code>{node,channel}_profile.parquet</code>, <code>node_rank.parquet</code>, <code>graph/{gfree,ghigh,gall}.json</code></td>
+                                <td>Static CORS CDN at <a href="https://bitcoindatalabs.org/lightning-data/">/lightning-data/data/</a> · Daily</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Mining Pools &amp; L2 Watch</th>
+                                <td><a href="https://github.com/bitcoindatalabs/mining-pools-data" target="_blank" rel="noopener">mining-pools-data</a> · <a href="https://github.com/bitcoindatalabs/l2-data" target="_blank" rel="noopener">l2-data</a></td>
+                                <td><code>blocks_{pre,post}_2021.parquet</code> (982K blocks), <code>pool_metrics.json</code>; Liquid <code>reserves.json</code>, <code>redemption.json</code>, <code>scorecard.json</code></td>
+                                <td>GitHub Pages + Zenodo DOIs · Daily</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Unified AI / MCP Warehouse</th>
+                                <td><a href="https://github.com/bitcoindatalabs/mcp-data" target="_blank" rel="noopener">mcp-data</a></td>
+                                <td><strong>409 SHA-256 JSON shards</strong> + <code>manifest.json</code>; <strong>14 allowlisted Parquets</strong> (<code>data-YYYY-MM-DD</code> Releases: <code>core_*</code>, <code>eco_*</code>, <code>ln_*</code>, <code>mining_blocks</code>, <code>l2_liquid_*</code>)</td>
+                                <td>Edge Worker (<a href="/mcp/">/mcp/</a>) + Local <code>uvx</code> DuckDB · Daily</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Trust & Privacy Guarantees -->
+                <div class="trust-grid">
+                    <div class="trust-item">
+                        <strong>Cryptographic Integrity</strong>
+                        Every MCP JSON shard and Parquet release file is SHA-256-pinned in an atomic <code>manifest.json</code> and verified before local caching or DuckDB execution.
+                    </div>
+                    <div class="trust-item">
+                        <strong>Privacy by Construction</strong>
+                        Automated publish-time gates enforce strict column allowlists: zero raw emails, zero per-person developer locations (country aggregates <code>k &gt;= 5</code> only), and operator-disclosed-only LN per-node client labels.
+                    </div>
+                    <div class="trust-item">
+                        <strong>Journalistic Provenance</strong>
+                        Every MCP tool returns <code>data_through</code>, <code>published_at</code>, <code>dashboard_url</code>, statistical caveats, AI-summary labels, and explicit out-of-scope boundaries (no BTC price or ETF hallucinations).
+                    </div>
+                    <div class="trust-item">
+                        <strong>Zero Lock-In (CC BY 4.0)</strong>
+                        All datasets are freely usable — including commercially — with attribution: <code>Source: Bitcoin Data Labs (bitcoindatalabs.org)</code>.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" id="datasets" style="padding-top:1.75rem;">
             <div class="wrap">
                 <h2>Archival DOIs &amp; Open Repositories (CC BY 4.0)</h2>
                 <p style="max-width:74ch;">Every chart, dashboard, and arXiv paper published by Bitcoin Data Labs is backed by reproducible code and open Parquet/JSON datasets archived permanently on <strong>Zenodo</strong>, <strong>Harvard Dataverse</strong>, <strong>Hugging Face</strong>, and <strong>GitHub</strong>. Credit: <code>Source: Bitcoin Data Labs (bitcoindatalabs.org)</code>.</p>
 
                 <div class="hub-grid">
                     <div class="hub-card">
-                        <div class="hub-meta">DOI: 10.5281/zenodo.24292148 · 4.50 GiB</div>
-                        <h3>Daily Lightning Network Gossip Snapshots</h3>
-                        <p>847+ daily public Lightning gossip graph snapshots, node profiles, PlebRank scores, channel policies, and weekly network state archives.</p>
+                        <div class="hub-meta">DOI: 10.5281/zenodo.24292148 · Daily CDN &amp; Releases</div>
+                        <h3>Daily Lightning Network Snapshots &amp; Reports</h3>
+                        <p>847+ daily public Lightning gossip snapshots, node profiles, PlebRank scores, channel policies, graph topologies, and weekly/monthly report archives.</p>
                         <div class="hub-links">
+                            <a href="https://bitcoindatalabs.org/lightning-data/" target="_blank" rel="noopener">Live CDN &nearr;</a>
                             <a href="https://doi.org/10.5281/zenodo.24292148" target="_blank" rel="noopener">Zenodo &nearr;</a>
                             <a href="https://huggingface.co/datasets/BitcoindataLabs/ln-gossip-daily" target="_blank" rel="noopener">Hugging Face &nearr;</a>
                             <a href="https://github.com/bitcoindatalabs/lightning-data" target="_blank" rel="noopener">GitHub &nearr;</a>
@@ -136,6 +390,16 @@
                         </div>
                     </div>
                     <div class="hub-card">
+                        <div class="hub-meta">1,009 OSS Repos · 55K+ Developers · Parquet</div>
+                        <h3>Bitcoin Open-Source Ecosystem Telemetry</h3>
+                        <p>Repository health, security maturity tiers, issue response latency, cross-layer developer migrations, and 55,329 multi-repo contributor profiles (ZSTD Parquet).</p>
+                        <div class="hub-links">
+                            <a href="https://github.com/bitcoindatalabs/orange-eco-data" target="_blank" rel="noopener">GitHub &nearr;</a>
+                            <a href="/orange-ecosystem-map/">Ecosystem Map</a>
+                            <a href="/orange-repo-health/">Repo Health</a>
+                        </div>
+                    </div>
+                    <div class="hub-card">
                         <div class="hub-meta">DOI: 10.5281/zenodo.24429492 · Daily Audit</div>
                         <h3>L2 Data — Bitcoin Layer-2 Reserve Audit</h3>
                         <p>Cross-chain Bitcoin-to-Liquid reserve reconciliation at every block, peg-in/peg-out latency, federation key transitions, and 78 automated invariants.</p>
@@ -146,7 +410,7 @@
                         </div>
                     </div>
                     <div class="hub-card">
-                        <div class="hub-meta">Genesis to Tip · 183 Pools</div>
+                        <div class="hub-meta">Genesis to Tip · 183 Pools · 982K+ Blocks</div>
                         <h3>Bitcoin Mining Pool Attribution Data</h3>
                         <p>Block-by-block coinbase and payout attribution across 183 historical and active Bitcoin mining pools with rolling 30-day share and HHI concentration.</p>
                         <div class="hub-links">
@@ -164,18 +428,75 @@
                             <a href="/deep-dives/analyses/2026-12-do-holders-move-quantum-coins/">Quantum Study</a>
                         </div>
                     </div>
+                    <div class="hub-card">
+                        <div class="hub-meta">409 JSON Shards · 14 Parquet Tables · SHA-256</div>
+                        <h3>Unified AI &amp; MCP Data Warehouse</h3>
+                        <p>Privacy-validated publish-time shards and immutable dated Parquet releases powering both our edge Remote MCP and local sandboxed DuckDB SQL queries.</p>
+                        <div class="hub-links">
+                            <a href="https://github.com/bitcoindatalabs/mcp-data" target="_blank" rel="noopener">GitHub &nearr;</a>
+                            <a href="https://github.com/bitcoindatalabs/mcp-data/releases" target="_blank" rel="noopener">Parquet Releases &nearr;</a>
+                            <a href="https://mcp.bitcoindatalabs.org/manifest.json" target="_blank" rel="noopener">manifest.json &nearr;</a>
+                            <a href="/mcp/">MCP Setup</a>
+                        </div>
+                    </div>
                 </div>
 
-                <h2 style="margin-top:2.5rem;">Quickstart with DuckDB or MCP</h2>
-                <p>Query our Parquet files directly in Python/DuckDB or connect them to Claude/Cursor in one command via <a href="/mcp/">bitcoindatalabs-mcp</a>:</p>
-                <pre class="code-box">duckdb -c "SELECT pleb_rank, alias, round(total_capacity/1e8, 2) AS btc, total_channels
-FROM read_parquet('https://raw.githubusercontent.com/bitcoindatalabs/lightning-data/main/data/node_rank.parquet')
-ORDER BY pleb_rank LIMIT 10;"</pre>
+                <h2 id="quickstart" style="margin-block-start:2.5rem;">Quickstart with DuckDB or MCP</h2>
+                <p>Query our live Lightning CDN Parquet directly with DuckDB, or connect all 14 Parquet tables &amp; 13 curated tools to Claude, ChatGPT, or Cursor via <a href="/mcp/">bitcoindatalabs-mcp</a>:</p>
+                <pre class="code-box"># 1. Direct zero-clone DuckDB query against the live Lightning CDN
+duckdb -c "SELECT pleb_rank, alias, round(total_capacity/1e8, 2) AS btc, total_channels
+FROM read_parquet('https://bitcoindatalabs.org/lightning-data/data/node_rank.parquet')
+ORDER BY pleb_rank LIMIT 10;"
+
+# 2. Zero-install Remote MCP (paste into Claude.ai, ChatGPT, or Claude Desktop)
+https://mcp.bitcoindatalabs.org/mcp
+
+# 3. Local MCP + Sandboxed DuckDB SQL over all 14 SHA-256 Parquet tables
+uvx bitcoindatalabs-mcp@latest</pre>
             </div>
         </section>
 
     </main>
     <footer id="site-footer" class="site-footer"></footer>
     <script src="/scripts/site.js?v=20261230"></script>
+    <script>
+      (async function loadLiveFreshness() {
+        const dot = document.getElementById("health-dot");
+        const summary = document.getElementById("health-summary");
+        const pills = document.getElementById("health-pills");
+        try {
+          const [hRes, mRes] = await Promise.all([
+            fetch("https://mcp.bitcoindatalabs.org/health", { cache: "no-cache" }),
+            fetch("https://mcp.bitcoindatalabs.org/manifest.json", { cache: "no-cache" }),
+          ]);
+          if (!hRes.ok) throw new Error("HTTP " + hRes.status);
+          const h = await hRes.json();
+          const m = mRes.ok ? await mRes.json() : {};
+          dot.classList.remove("loading");
+          const pub = (h.published_at || "").replace("T", " ").replace("Z", " UTC");
+          const tCount = m.table_count || 14;
+          summary.textContent = "LIVE · " + h.file_count + " SHA-256 shards · " + tCount + " Parquet tables · published " + pub;
+          const domains = h.data_through_by_domain || {};
+          const keys = [
+            ["core_dev", "Core"],
+            ["lightning", "LN"],
+            ["mining", "Mining"],
+            ["l2_liquid", "Liquid L2"],
+            ["ecosystem", "Eco"],
+          ];
+          pills.innerHTML = "";
+          for (const [k, label] of keys) {
+            if (!domains[k]) continue;
+            const span = document.createElement("span");
+            span.className = "health-pill";
+            span.textContent = label + ": " + domains[k];
+            pills.appendChild(span);
+          }
+        } catch (_err) {
+          dot.classList.remove("loading");
+          summary.textContent = "Open Data Warehouse · 409 SHA-256 JSON shards · 14 Parquet tables (CC BY 4.0)";
+        }
+      })();
+    </script>
 </body>
 </html>
