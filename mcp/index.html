@@ -7,9 +7,9 @@
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https:; connect-src 'self' https:;">
     <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-    <title>Bitcoin &amp; Lightning MCP Server (v1.0) | Bitcoin Data Labs</title>
+    <title>Bitcoin &amp; Lightning MCP Server (v1.1) | Bitcoin Data Labs</title>
     <meta name="description" content="Connect Claude, ChatGPT, Cursor, or Antigravity to Bitcoin Data Labs: Core PRs &amp; contributors, This Week in Bitcoin, Weekly &amp; Monthly Lightning reports, Liquid L2 audit, 2009–2026 mining HHI, 1,009 OSS repos, funding, and 6 arXiv security studies.">
-    <meta property="og:title" content="Bitcoin &amp; Lightning MCP Server (v1.0) | Bitcoin Data Labs">
+    <meta property="og:title" content="Bitcoin &amp; Lightning MCP Server (v1.1) | Bitcoin Data Labs">
     <meta property="og:description" content="Zero-install Remote MCP (mcp.bitcoindatalabs.org/mcp) and local uvx server giving AI agents verified access to every Bitcoin Data Labs dashboard, weekly &amp; monthly report, and empirical security study.">
     <meta property="og:image" content="https://bitcoindatalabs.org/screenshots/og-card.png">
     <meta property="og:url" content="https://bitcoindatalabs.org/mcp/">
@@ -79,7 +79,7 @@
     <main>
         <section class="page-hero">
             <div class="wrap">
-                <p class="eyebrow">AI Agent &amp; Newsroom Interface · v1.0</p>
+                <p class="eyebrow">AI Agent &amp; Newsroom Interface · v1.1</p>
                 <h1>Ask any question our Bitcoin dashboards answer—directly from Claude, ChatGPT, or Cursor.</h1>
                 <p>One zero-install Remote MCP URL for journalists and analysts, plus local <code>uvx</code> for developers—backed by SHA-256 verified CC BY 4.0 datasets with built-in provenance and quote-ready citations.</p>
             </div>
@@ -113,7 +113,7 @@
                     <div class="hub-card">
                         <span class="badge-tag">Local Stdio · Developers &amp; Offline Caching</span>
                         <h3>Claude Desktop · Cursor · Antigravity · VS Code</h3>
-                        <p>Run locally with automatic SHA-256 content-addressed caching via <code>uvx</code> (identical 13 tools and exact numeric parity with the remote endpoint):</p>
+                        <p>Run locally with automatic SHA-256 content-addressed caching via <code>uvx</code> (all 13 verified core tools PLUS 2 local-only sandboxed DuckDB SQL tools (<code>describe_table</code> &amp; <code>query_sql</code>) over 14 SHA-256-verified Parquet tables (~18.4 MB)):</p>
                         <pre class="code-box">{
   "mcpServers": {
     "bitcoindatalabs-mcp": {
